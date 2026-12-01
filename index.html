@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarehouseIQ | Multi-Product Two-Echelon Supply Corridor Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo">WQ</div>
+    <div>
+      <h1>WarehouseIQ Studio</h1>
+      <p>Multi-Product Two-Echelon Corridor Optimizer (Products &rarr; Suppliers &rarr; Warehouse / On-Site Hub)</p>
+    </div>
+  </div>
+
+  <div class="topbar-actions">
+    <span class="status-chip"><span class="dot"></span> OSRM Routing + OSM GIS Active</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="loadSampleBtn">Load Multi-Product Demo</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Export Report CSV</button>
+  </div>
+</header>
+
+<section class="kpi-strip" aria-label="Network Overview">
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Multi-Product Corridors</small>
+      <strong id="kpiPairs">0</strong>
+      <span id="kpiNodeCounts">0 Products &bull; 0 Suppliers &bull; 0 Warehouses</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--blue-50);color:var(--blue-600)">P&times;S&times;W</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Recommended Storage Strategy</small>
+      <strong id="kpiBestPair" style="font-size:15px">Pending Analysis</strong>
+      <span id="kpiBestScore">Run evaluation to rank</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--emerald-50);color:var(--emerald-600)">#1</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Avg. Optimal Inbound ETA</small>
+      <strong id="kpiBestEta">--</strong>
+      <span id="kpiBestClock">Includes dock turnaround</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--violet-50);color:var(--violet-600)">ETA</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Total Annual Network Spend</small>
+      <strong id="kpiBestCost">--</strong>
+      <span id="kpiAnnualSpend">Material + In/Out Freight</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--amber-50);color:var(--amber-600)">₹</div>
+  </div>
+</section>
+
+<main class="workspace">
+
+  <div class="col-left">
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">1</span>
+          <h2>Interactive Supply Corridor Map</h2>
+        </div>
+        <div class="segmented" role="group" aria-label="Map click mode">
+          <button type="button" class="seg-btn active" id="modeSupBtn">1. Supplier Pin</button>
+          <button type="button" class="seg-btn" id="modeHubBtn">2. Your Hub Pin</button>
+          <button type="button" class="seg-btn" id="modeWhBtn">3. Warehouse Pin</button>
+        </div>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="search-group">
+          <input id="searchInput" placeholder="Search city, industrial corridor, or address (e.g. Sriperumbudur)...">
+          <button type="button" class="btn btn-primary" id="searchBtn">Locate</button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="geoBtn">My GPS</button>
+        <button type="button" class="btn btn-amber" id="cogSuggestBtn" title="Compute freight-weighted Center of Gravity between suppliers and hub">Suggest CoG Site</button>
+      </div>
+
+      <div id="map"></div>
+
+      <div class="map-footer">
+        <span id="mapBannerMsg">Click anywhere on the map to place the active pin, or drag existing markers.</span>
+        <div class="legend">
+          <span><i class="swatch" style="background:#d97706"></i> Supplier (S)</span>
+          <span><i class="swatch" style="background:#2563eb"></i> Warehouse (W)</span>
+          <span><i class="swatch" style="background:#0f213a"></i> Your Hub / On-Site (H)</span>
+          <span><i class="swatch" style="background:#059669"></i> Optimal Route</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">4</span>
+          <h2>Multi-Product Sourcing Matrix, Pareto Trade-Offs &amp; AI Synthesis</h2>
+        </div>
+        <span class="pill pill-green" id="evalBadge">Ready to Evaluate</span>
+      </div>
+
+      <div class="card-body" id="resultsContainer">
+        <div class="empty-state">
+          Define your sourced <strong>Products</strong>, add multiple <strong>Suppliers per Product</strong>, and configure candidate <strong>Warehouses</strong> (or click <strong>+ Same as Your Hub</strong> for on-site storage) — or click <strong>Load Multi-Product Demo</strong> in the top bar.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="col-right">
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">2</span>
+          <h2>Products, Suppliers &amp; Storage Nodes</h2>
+        </div>
+        <span class="pill pill-blue" id="activePinPill">Active Pin: Supplier</span>
+      </div>
+
+      <div class="card-body">
+        <div class="hub-box">
+          <div>
+            <strong id="hubLabel">Chennai Base / Demand Hub (H)</strong>
+            <span id="hubCoordLabel">13.08270, 80.27070</span>
+          </div>
+          <div class="hub-actions">
+            <button type="button" class="btn btn-violet btn-sm" id="quickSameAsHubBtn" title="Add your Hub itself as an on-site inventory warehouse option">+ Same as Your Hub</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="centerHubBtn">Focus Hub</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tabProducts">Products (<span id="tabProdCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="tabSuppliers">Suppliers (<span id="tabSupCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="tabWarehouses">Warehouses (<span id="tabWhCount">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="tabFleet">Fleet &amp; ETA</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS (BOM) -->
+        <div class="tab-pane active" id="tabProducts">
+          <div class="grid-2">
+            <div class="field">
+              <label for="prodName">Product / SKU Name</label>
+              <input id="prodName" placeholder="e.g. Precision Castings">
+            </div>
+            <div class="field">
+              <label for="prodCode">SKU Code</label>
+              <input id="prodCode" placeholder="e.g. SKU-101">
+            </div>
+            <div class="field">
+              <label for="prodDemand">Monthly Demand (units)</label>
+              <input id="prodDemand" type="number" min="1" step="100" value="8000">
+            </div>
+            <div class="field">
+              <label for="prodFreight">Freight Rate (₹ / km / unit)</label>
+              <input id="prodFreight" type="number" min="0" step="0.05" value="0.85">
+            </div>
+          </div>
+          <div style="margin-top:11px">
+            <button type="button" class="btn btn-primary" id="addProdBtn" style="width:100%">+ Add Sourced Product</button>
+          </div>
+          <div style="margin-top:14px;overflow-x:auto" id="prodTableWrap"></div>
+        </div>
+
+        <!-- TAB 2: SUPPLIERS PER PRODUCT -->
+        <div class="tab-pane" id="tabSuppliers">
+          <div class="grid-2">
+            <div class="field">
+              <label for="supProduct">Supplied Product</label>
+              <select id="supProduct"></select>
+            </div>
+            <div class="field">
+              <label for="supName">Supplier Name</label>
+              <input id="supName" placeholder="e.g. Hosur Precision Parts">
+            </div>
+            <div class="field">
+              <label for="supPrice">Material Unit Price (₹ / unit)</label>
+              <input id="supPrice" type="number" min="0" step="1" value="420">
+            </div>
+            <div class="field">
+              <label for="supRel">Reliability &amp; SLA Score (1–10)</label>
+              <input id="supRel" type="number" min="1" max="10" value="8">
+            </div>
+            <div class="field">
+              <label for="supLat">Latitude</label>
+              <input id="supLat" type="number" step="any" value="12.740900">
+            </div>
+            <div class="field">
+              <label for="supLon">Longitude</label>
+              <input id="supLon" type="number" step="any" value="77.825300">
+            </div>
+          </div>
+          <div style="margin-top:11px">
+            <button type="button" class="btn btn-amber" id="addSupBtn" style="width:100%">+ Add Supplier for Product</button>
+          </div>
+
+          <div style="margin-top:14px;overflow-x:auto" id="supTableWrap"></div>
+        </div>
+
+        <!-- TAB 3: WAREHOUSES (INCLUDING ON-SITE HUB) -->
+        <div class="tab-pane" id="tabWarehouses">
+          <div style="background:var(--violet-50);border:1px solid #ddd6fe;border-radius:9px;padding:9px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <span style="font-size:12px;color:#4c1d95"><strong>Keep inventory on-site?</strong> Add your Hub as a zero-outbound warehouse:</span>
+            <button type="button" class="btn btn-violet btn-sm" id="sameAsHubBtn">Same as Your Hub</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="whName">Candidate Warehouse Name</label>
+              <input id="whName" placeholder="e.g. Sriperumbudur Logistics Park">
+            </div>
+            <div class="field">
+              <label for="whArea">Facility Area (sq.ft.)</label>
+              <input id="whArea" type="number" min="500" step="500" value="25000">
+            </div>
+            <div class="field">
+              <label for="whLat">Latitude</label>
+              <input id="whLat" type="number" step="any" value="12.969800">
+            </div>
+            <div class="field">
+              <label for="whLon">Longitude</label>
+              <input id="whLon" type="number" step="any" value="79.946200">
+            </div>
+            <div class="field">
+              <label for="whLand">Land / Lease Cost (₹ / sq.ft.)</label>
+              <input id="whLand" type="number" min="0" value="1450">
+            </div>
+            <div class="field">
+              <label for="whLabour">Labour Availability (1–10)</label>
+              <input id="whLabour" type="number" min="1" max="10" value="7">
+            </div>
+            <div class="field">
+              <label for="whInfra">Infrastructure Score (1–10)</label>
+              <input id="whInfra" type="number" min="1" max="10" value="7">
+            </div>
+            <div class="field">
+              <label for="whExp">Expansion Potential (1–10)</label>
+              <input id="whExp" type="number" min="1" max="10" value="8">
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap">
+            <button type="button" class="btn btn-secondary" id="osmScanBtn">Scan 5 km Infra (OSM)</button>
+            <button type="button" class="btn btn-primary" id="addWhBtn" style="flex:1">+ Add Candidate Warehouse</button>
+          </div>
+
+          <div style="margin-top:14px;overflow-x:auto" id="whTableWrap"></div>
+        </div>
+
+        <!-- TAB 4: FLEET & ETA -->
+        <div class="tab-pane" id="tabFleet">
+          <div class="grid-2">
+            <div class="field">
+              <label for="fleetProfile">Commercial Vehicle &amp; Traffic Buffer</label>
+              <select id="fleetProfile">
+                <option value="1.12" selected>Medium Truck (LCV) — +12% transit buffer</option>
+                <option value="1.22">Heavy Multi-Axle (HCV) — +22% buffer</option>
+                <option value="1.35">Peak Urban Congestion — +35% buffer</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dockDwell">External Warehouse Cross-Dock (mins)</label>
+              <input id="dockDwell" type="number" min="0" step="15" value="90">
+              <small>Off-site unloading, QC &amp; dispatch</small>
+            </div>
+            <div class="field">
+              <label for="hubDirectDwell">On-Site Hub Receiving Dwell (mins)</label>
+              <input id="hubDirectDwell" type="number" min="0" step="10" value="35">
+              <small>Direct plant dock receiving when stored at Hub</small>
+            </div>
+            <div class="field">
+              <label for="planningYears">TCO Horizon (Years)</label>
+              <input id="planningYears" type="number" min="1" max="15" step="1" value="5">
+              <small>Amortizes warehouse facility cost vs. freight</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-bar" id="panelStatus">
+          Tip: Click "Same as Your Hub" to evaluate keeping inventory inside your own Hub alongside external warehouses.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="step-num">3</span>
+          <h2>TOPSIS Multi-Criteria Weights</h2>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-secondary btn-sm" id="equalWeightsBtn">Equal</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">Reset All</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="weight-list" id="weightSliders"></div>
+
+        <button type="button" class="btn btn-success" id="runAnalysisBtn" style="width:100%;margin-top:14px;padding:11px">
+          Optimize All Products, Suppliers &amp; Storage Sites
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <span>WarehouseIQ Decision Support &bull; Powered by Leaflet, Esri World Street Map, OpenStreetMap &amp; OSRM</span>
+  <span>Note: Estimated road distances, commercial transit buffers, and infrastructure proxies should be verified against carrier SLAs and local facility quotes.</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
