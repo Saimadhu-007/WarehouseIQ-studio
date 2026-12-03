@@ -1,66 +1,74 @@
 # WarehouseIQ Studio
 
-**Multi-Product Two-Echelon Supply Chain Corridor & Facility Location Decision Support System**
+**Two-Echelon Supply Corridor, Fleet Consolidation & Storage Decision Studio**
 
-WarehouseIQ Studio is an interactive, browser-based operations research and supply chain modeling workbench. It evaluates joint sourcing, regional warehouse location, and direct-to-plant (**On-Site Hub**) inventory storage decisions across multi-SKU Bills of Materials ($Product \times Supplier \times Warehouse \rightarrow Hub$).
+WarehouseIQ Studio is a modular, browser-based supply chain modeling application that evaluates two-echelon sourcing and storage networks ($Sellers \times Storage \rightarrow Factory$). It compares storing inventory directly at your factory against consolidating through external regional warehouses across total annual cost, transit time, and multi-criteria TOPSIS scores.
 
 ---
 
-## Key Capabilities
+## What the Application Does
 
-- **Two-Echelon Multi-Product Network Modeling:** Define multiple sourced products/SKUs with individual monthly demand and freight rates, assign multiple candidate suppliers per SKU, and evaluate both external regional warehouses and direct **On-Site Hub Storage** (`+ Same as Your Hub`).
-- **TOPSIS Multi-Criteria Decision Analysis (MCDA):** Ranks all feasible $Supplier \rightarrow Warehouse \rightarrow Hub$ corridors per SKU across seven customizable cost and benefit criteria (Landed Unit Cost, Predicted End-to-End ETA, Facility Lease Rate, Supplier SLA, Infrastructure, Labour, and Expansion Potential).
-- **Pareto Frontier Trade-Off Visualization:** Computes non-dominated corridor sets and renders an interactive SVG scatter plot comparing **Landed Unit Cost (₹/unit)** against **Predicted Transit ETA**, with hover inspection for every corridor.
-- **Real-World Road Routing & Spatial GIS Integration:**
-  - **OSRM Driving Engine:** Calculates actual road distances and driving durations for inbound ($S \rightarrow W$) and outbound ($W \rightarrow H$) legs, with automatic Haversine fallback.
-  - **OpenStreetMap Overpass API:** Scans a 5 km radius around candidate sites for highways, railways, industrial zones, ports, and airfields to compute an empirical infrastructure score.
-  - **Demand-Weighted Center-of-Gravity (CoG) Heuristic:** Automatically suggests greenfield warehouse coordinates weighted by product demand and freight intensity.
-- **Scenario Persistence & CSV Reporting:** Saves network configurations in `localStorage`, includes a one-click **Chennai–Hosur Multi-Product Demo**, and exports full corridor rankings to CSV.
+- **Realistic Two-Echelon Cost & Inventory Model:**
+  - Models **discrete truck trips** using fixed per-trip dispatch costs, per-km rates, vehicle payload capacities, and shipment batch sizes.
+  - Compares candidate inbound vehicles (**Mini Tempo**, **Medium LCV**, **Heavy HCV**, and **40ft Trailer**) per seller and selects the optimal truck for each corridor.
+  - Incorporates **annual inventory holding cost**, **safety-stock buffer days**, **stock-out risk penalties**, **bulk consolidation discounts**, and **monthly floor rent multiplied across your multi-year planning horizon**.
+  - Enforces **available floor area (sq.ft.)** checks against required cycle + buffer inventory.
+- **Three Distinct Decision Lenses:** Separately reports the **Cheapest**, **Fastest**, and **Best-Balanced (TOPSIS)** route for each item so trade-offs are transparent.
+- **Address Matching & Honest Routing:**
+  - Uses OpenStreetMap Nominatim (rate-limited to 1 request/second with country bias and multi-match selection) to convert street/city addresses into coordinates.
+  - Uses OSRM driving routes (with concurrency limiting and commercial truck speed adjustments) and visibly tags any route with an **Estimated** badge if OSRM falls back to straight-line estimation.
+- **Full Inline Editing & Stale-State Protection:** Edit any saved Item, Seller, or Storage site anytime; stale results and CSV exports are automatically invalidated whenever inputs change.
 
 ---
 
 ## Repository Structure
 
 ```text
-warehouseiq-studio/
-├── index.html      # Application layout, KPI header, map workspace, and configuration tabs
-├── style.css       # Responsive grid styling, Pareto chart styles, and UI theme variables
-├── script.js       # OSRM routing, Overpass GIS scanner, TOPSIS solver, and Pareto renderer
-├── README.md       # Project documentation, methodology, and GitHub Pages deployment guide
-├── LICENSE         # MIT License
-└── .gitignore      # Standard OS and editor ignore rules
+WarehouseIQ-studio/
+├── index.html          # Main application layout, accessible modal, and 5-step guide
+├── style.css           # Responsive grid styling, focus indicators, and chart layout
+├── js/
+│   ├── app.js          # UI controller, map interactions, and accessible modal management
+│   ├── model.js        # Two-echelon cost/inventory math, Pareto frontier, and TOPSIS solver
+│   ├── routing.js      # Rate-limited Nominatim geocoder and concurrency-capped OSRM router
+│   ├── storage.js      # Schema-versioned localStorage persistence and data migration
+│   └── vehicles.js     # Commercial truck definitions and discrete trip freight calculator
+├── tests/
+│   └── model.test.js   # Unit tests for freight trips, holding/rent math, TOPSIS, and migration
+├── README.md           # Documentation and GitHub Pages deployment guide
+├── LICENSE             # MIT License
+└── .gitignore          # Standard OS and editor ignore rules
 ```
 
 ---
 
-## Quick Start & GitHub Pages Deployment
+## Running Locally & Running Tests
 
-### Run Locally
-No build step, Node server, or API keys are required. Clone the repository and open `index.html` in any modern web browser:
+Because `index.html` uses ES modules (`<script type="module">`), serve the folder over a local HTTP server:
 
 ```bash
-git clone https://github.com/<your-username>/warehouseiq-studio.git
-cd warehouseiq-studio
-open index.html
+# Start a local static server
+python3 -m http.server 8080
+# Open http://localhost:8080 in your browser
+
+# Run unit tests (Node.js 18+)
+node --test tests/model.test.js
 ```
 
-### Host Live on GitHub Pages
-1. Create a new public repository on GitHub (e.g., `warehouseiq-studio`).
-2. Upload all files from this archive (`index.html`, `style.css`, `script.js`, `README.md`, `LICENSE`, `.gitignore`).
-3. Navigate to **Settings → Pages** in your GitHub repository.
-4. Under **Build and deployment → Branch**, select `main` (or `master`) and `/ (root)`, then click **Save**.
-5. Your interactive decision-support app will be live at `https://<your-username>.github.io/warehouseiq-studio/`.
+---
+
+## Deploying Live on GitHub Pages
+
+1. Push all files and folders (`index.html`, `style.css`, `js/`, `tests/`, `README.md`, `LICENSE`, `.gitignore`) to the **root** of your public GitHub repository (`WarehouseIQ-studio`).
+2. Open your repository on GitHub and click **Settings** in the top navigation bar.
+3. In the left sidebar under **Code and automation**, click **Pages**.
+4. Under **Build and deployment → Source**, select **Deploy from a branch**.
+5. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
+6. Wait ~60 seconds and refresh the **Settings → Pages** screen to copy your live URL (`https://<your-username>.github.io/WarehouseIQ-studio/`).
 
 ---
 
-## Methodology & Modeling Notes
+## Third-Party Services & Privacy
 
-- **Landed Unit Cost:** $\text{Unit Material Price} + (d_{S \rightarrow W} + d_{W \rightarrow H}) \times \text{Freight Rate}$. When inventory is stored on-site at the Hub, $d_{W \rightarrow H} = 0$.
-- **Predictive Corridor ETA:** Applies commercial fleet traffic buffers (LCV, HCV, or Urban Peak) to OSRM driving durations plus cross-dock or direct plant receiving dwell times.
-- **Multi-Year Network TCO:** Aggregates annual landed procurement spend across all products over the selected planning horizon plus initial facility land/lease capital expenditure.
-
----
-
-## License
-
-This project is released under the [MIT License](LICENSE).
+- **Map Tiles:** Carto Positron / Voyager raster tiles (`basemaps.cartocdn.com`) with OpenStreetMap attribution.
+- **Geocoding & Routing:** Public OpenStreetMap Nominatim and OSRM demo APIs are queried when you search addresses or calculate routes. For high-volume commercial deployments, replace the endpoint URLs in `js/routing.js` with self-hosted or keyed instances.

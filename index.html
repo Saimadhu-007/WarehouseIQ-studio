@@ -3,72 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WarehouseIQ | Multi-Product Two-Echelon Supply Corridor Studio</title>
+<title>WarehouseIQ | Two-Echelon Supply Chain &amp; Storage Decision Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="">
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- ACCESSIBLE MODAL DIALOG -->
+<div class="modal-backdrop" id="dialogOverlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogMessage" hidden>
+  <div class="modal-box">
+    <div class="modal-icon" id="dialogIcon" aria-hidden="true">i</div>
+    <h3 id="dialogTitle">Notice</h3>
+    <p id="dialogMessage">Everything is ready.</p>
+    <div class="modal-actions" id="dialogActions">
+      <button type="button" class="btn btn-primary" id="dialogOkBtn">OK, Got It</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEAFLET UNAVAILABLE BANNER -->
+<div class="fatal-banner" id="fatalBanner" role="alert" hidden>
+  <strong>Map Engine Failed to Load:</strong> Leaflet could not be loaded from the CDN. Please check your internet connection or firewall settings and reload the page. Interactive controls have been disabled.
+</div>
+
 <header class="topbar">
   <div class="brand">
-    <div class="brand-logo">WQ</div>
+    <div class="brand-logo" aria-hidden="true">WQ</div>
     <div>
       <h1>WarehouseIQ Studio</h1>
-      <p>Multi-Product Two-Echelon Corridor Optimizer (Products &rarr; Suppliers &rarr; Warehouse / On-Site Hub)</p>
+      <p>Two-Echelon Supply Corridor, Fleet Consolidation &amp; Storage Decision Studio</p>
     </div>
   </div>
 
   <div class="topbar-actions">
-    <span class="status-chip"><span class="dot"></span> OSRM Routing + OSM GIS Active</span>
-    <button type="button" class="btn btn-ghost btn-sm" id="loadSampleBtn">Load Multi-Product Demo</button>
-    <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Export Report CSV</button>
+    <span class="status-chip"><span class="dot" aria-hidden="true"></span> Carto OSM Tiles + Nominatim + OSRM</span>
+    <button type="button" class="btn btn-ghost btn-sm" id="openGuideBtn">How to Use (5 Steps)</button>
+    <button type="button" class="btn btn-amber btn-sm" id="loadSampleBtn">Load Example Demo</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Download CSV Report</button>
   </div>
 </header>
 
-<section class="kpi-strip" aria-label="Network Overview">
-  <div class="kpi-card">
-    <div class="kpi-meta">
-      <small>Multi-Product Corridors</small>
-      <strong id="kpiPairs">0</strong>
-      <span id="kpiNodeCounts">0 Products &bull; 0 Suppliers &bull; 0 Warehouses</span>
+<!-- STEP-BY-STEP USER GUIDE -->
+<section class="guide-banner" id="guideSection" aria-label="Step-by-step instructions">
+  <div class="guide-header">
+    <div>
+      <h2>How to Use This Page (5 Simple Steps)</h2>
+      <p>Compare keeping inventory at your own factory versus using an external warehouse with bulk consolidation and safety stock.</p>
     </div>
-    <div class="kpi-badge" style="background:var(--blue-50);color:var(--blue-600)">P&times;S&times;W</div>
+    <button type="button" class="btn btn-secondary btn-sm" id="toggleGuideBtn" aria-expanded="true" aria-controls="guideStepsGrid">Hide Steps</button>
   </div>
 
-  <div class="kpi-card">
-    <div class="kpi-meta">
-      <small>Recommended Storage Strategy</small>
-      <strong id="kpiBestPair" style="font-size:15px">Pending Analysis</strong>
-      <span id="kpiBestScore">Run evaluation to rank</span>
+  <div class="guide-steps" id="guideStepsGrid">
+    <div class="guide-step">
+      <span class="g-num">Step 1</span>
+      <strong>Set Your Factory / Hub</strong>
+      <p>Type your factory address (or pick from matched results / click the map) so the model knows your destination hub.</p>
     </div>
-    <div class="kpi-badge" style="background:var(--emerald-50);color:var(--emerald-600)">#1</div>
-  </div>
-
-  <div class="kpi-card">
-    <div class="kpi-meta">
-      <small>Avg. Optimal Inbound ETA</small>
-      <strong id="kpiBestEta">--</strong>
-      <span id="kpiBestClock">Includes dock turnaround</span>
+    <div class="guide-step">
+      <span class="g-num">Step 2</span>
+      <strong>Add Items &amp; Inventory Rules</strong>
+      <p>In <b>1. Items</b>, enter monthly demand, holding cost, safety-stock buffer days, and stock-out risk penalty.</p>
     </div>
-    <div class="kpi-badge" style="background:var(--violet-50);color:var(--violet-600)">ETA</div>
-  </div>
-
-  <div class="kpi-card">
-    <div class="kpi-meta">
-      <small>Total Annual Network Spend</small>
-      <strong id="kpiBestCost">--</strong>
-      <span id="kpiAnnualSpend">Material + In/Out Freight</span>
+    <div class="guide-step">
+      <span class="g-num">Step 3</span>
+      <strong>Add Sellers &amp; Allowed Vehicles</strong>
+      <p>In <b>2. Sellers</b>, pick an item, match the seller address, set price, and select which trucks can run from that seller.</p>
     </div>
-    <div class="kpi-badge" style="background:var(--amber-50);color:var(--amber-600)">₹</div>
+    <div class="guide-step">
+      <span class="g-num">Step 4</span>
+      <strong>Add Factory &amp; External Storage</strong>
+      <p>In <b>3. Storage</b>, add external warehouses (with bulk consolidation discount &amp; monthly rent) and/or your own factory space.</p>
+    </div>
+    <div class="guide-step">
+      <span class="g-num">Step 5</span>
+      <strong>Compare Cheapest, Fastest &amp; Best-Balanced</strong>
+      <p>Click <b>Find Cheapest, Fastest &amp; Best-Balanced</b> to evaluate all valid <b>Sellers &times; Storage</b> routes.</p>
+    </div>
   </div>
 </section>
 
-<main class="workspace">
+<!-- KPI STRIP -->
+<section class="kpi-strip" aria-label="Network Overview">
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Routes Checked (Sellers &times; Storage)</small>
+      <strong id="kpiPairs">0</strong>
+      <span id="kpiNodeCounts">0 Sellers &times; 0 Storage Sites = 0</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--blue-50);color:var(--blue-600)" aria-hidden="true">S&times;W</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Best-Balanced Storage Strategy</small>
+      <strong id="kpiBestPair" style="font-size:15px">Waiting to Calculate</strong>
+      <span id="kpiBestScore">Click the green button to start</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--emerald-50);color:var(--emerald-600)" aria-hidden="true">MCDA</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Avg. Delivery Time (Best-Balanced)</small>
+      <strong id="kpiBestEta">--</strong>
+      <span id="kpiBestClock">Includes truck speed &amp; dock time</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--violet-50);color:var(--violet-600)" aria-hidden="true">ETA</div>
+  </div>
+
+  <div class="kpi-card">
+    <div class="kpi-meta">
+      <small>Annual Network Cost (Best-Balanced)</small>
+      <strong id="kpiBestCost">--</strong>
+      <span id="kpiAnnualSpend">Item + Freight + Holding + Rent</span>
+    </div>
+    <div class="kpi-badge" style="background:var(--amber-50);color:var(--amber-600)" aria-hidden="true">₹</div>
+  </div>
+</section>
+
+<main class="workspace" id="mainWorkspace">
 
   <div class="col-left">
 
@@ -76,33 +137,49 @@
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">1</span>
-          <h2>Interactive Supply Corridor Map</h2>
+          <h2>Live Road Map</h2>
         </div>
         <div class="segmented" role="group" aria-label="Map click mode">
-          <button type="button" class="seg-btn active" id="modeSupBtn">1. Supplier Pin</button>
-          <button type="button" class="seg-btn" id="modeHubBtn">2. Your Hub Pin</button>
-          <button type="button" class="seg-btn" id="modeWhBtn">3. Warehouse Pin</button>
+          <button type="button" class="seg-btn active" id="modeSupBtn">Pin Seller</button>
+          <button type="button" class="seg-btn" id="modeHubBtn">Pin My Factory</button>
+          <button type="button" class="seg-btn" id="modeWhBtn">Pin Warehouse</button>
         </div>
       </div>
 
       <div class="map-toolbar">
         <div class="search-group">
-          <input id="searchInput" placeholder="Search city, industrial corridor, or address (e.g. Sriperumbudur)...">
-          <button type="button" class="btn btn-primary" id="searchBtn">Locate</button>
+          <label for="searchInput" class="sr-only">Search address on map</label>
+          <input id="searchInput" placeholder="Search city, industrial area, or address (e.g. Sriperumbudur)...">
+          <button type="button" class="btn btn-primary" id="searchBtn">Find on Map</button>
         </div>
+        <select id="countryBiasSelect" aria-label="Country search bias" style="width:auto;min-width:130px">
+          <option value="in" selected>Bias: India</option>
+          <option value="us">Bias: USA</option>
+          <option value="gb">Bias: UK</option>
+          <option value="de">Bias: Germany</option>
+          <option value="">Global (No Bias)</option>
+        </select>
         <button type="button" class="btn btn-secondary" id="geoBtn">My GPS</button>
-        <button type="button" class="btn btn-amber" id="cogSuggestBtn" title="Compute freight-weighted Center of Gravity between suppliers and hub">Suggest CoG Site</button>
       </div>
 
-      <div id="map"></div>
+      <!-- CANDIDATE ADDRESS MATCH PICKER -->
+      <div class="geocode-picker" id="geocodePicker" hidden>
+        <div class="geocode-picker-head">
+          <strong id="geocodePickerTitle">Choose the matching location:</strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="closePickerBtn">Close</button>
+        </div>
+        <div class="geocode-picker-list" id="geocodePickerList"></div>
+      </div>
+
+      <div id="map" role="region" aria-label="Interactive supply chain map"></div>
 
       <div class="map-footer">
-        <span id="mapBannerMsg">Click anywhere on the map to place the active pin, or drag existing markers.</span>
+        <span id="mapBannerMsg" aria-live="polite">Type an address or click on the map to place a pin. Markers are keyboard-focusable (Tab + Enter).</span>
         <div class="legend">
-          <span><i class="swatch" style="background:#d97706"></i> Supplier (S)</span>
+          <span><i class="swatch" style="background:#d97706"></i> Seller (S)</span>
           <span><i class="swatch" style="background:#2563eb"></i> Warehouse (W)</span>
-          <span><i class="swatch" style="background:#0f213a"></i> Your Hub / On-Site (H)</span>
-          <span><i class="swatch" style="background:#059669"></i> Optimal Route</span>
+          <span><i class="swatch" style="background:#0f213a"></i> My Factory (H)</span>
+          <span><i class="swatch" style="background:#059669"></i> Best-Balanced Route</span>
         </div>
       </div>
     </section>
@@ -111,14 +188,14 @@
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">4</span>
-          <h2>Multi-Product Sourcing Matrix, Pareto Trade-Offs &amp; AI Synthesis</h2>
+          <h2>Cheapest, Fastest &amp; Best-Balanced Results</h2>
         </div>
-        <span class="pill pill-green" id="evalBadge">Ready to Evaluate</span>
+        <span class="pill pill-green" id="evalBadge">Ready</span>
       </div>
 
       <div class="card-body" id="resultsContainer">
         <div class="empty-state">
-          Define your sourced <strong>Products</strong>, add multiple <strong>Suppliers per Product</strong>, and configure candidate <strong>Warehouses</strong> (or click <strong>+ Same as Your Hub</strong> for on-site storage) — or click <strong>Load Multi-Product Demo</strong> in the top bar.
+          Click <strong>Load Example Demo</strong> in the top-right corner to run a realistic multi-item scenario, or enter your own Items, Sellers, and Storage sites on the right and click the green button.
         </div>
       </div>
     </section>
@@ -131,172 +208,272 @@
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">2</span>
-          <h2>Products, Suppliers &amp; Storage Nodes</h2>
+          <h2>Enter Factory, Items, Sellers &amp; Storage</h2>
         </div>
-        <span class="pill pill-blue" id="activePinPill">Active Pin: Supplier</span>
+        <span class="pill pill-blue" id="activePinPill">Map Click: Seller</span>
       </div>
 
       <div class="card-body">
+        <!-- FACTORY / HUB ADDRESS BOX -->
         <div class="hub-box">
-          <div>
-            <strong id="hubLabel">Chennai Base / Demand Hub (H)</strong>
-            <span id="hubCoordLabel">13.08270, 80.27070</span>
+          <div style="flex:1;min-width:210px">
+            <label for="hubAddressInput" style="display:block;font-size:11px;font-weight:700;color:var(--navy-900);margin-bottom:4px">YOUR FACTORY / DESTINATION HUB ADDRESS (H)</label>
+            <div style="display:flex;gap:6px">
+              <input id="hubAddressInput" value="Guindy Industrial Estate, Chennai" placeholder="Type your factory address & press Enter...">
+              <button type="button" class="btn btn-primary btn-sm" id="locateHubBtn">Locate</button>
+            </div>
+            <span id="hubCoordLabel" style="display:block;margin-top:4px">Pinned: Guindy Industrial Estate, Chennai</span>
           </div>
           <div class="hub-actions">
-            <button type="button" class="btn btn-violet btn-sm" id="quickSameAsHubBtn" title="Add your Hub itself as an on-site inventory warehouse option">+ Same as Your Hub</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="centerHubBtn">Focus Hub</button>
+            <button type="button" class="btn btn-violet btn-sm" id="quickSameAsHubBtn">+ Add Factory as Storage</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="centerHubBtn">Focus Map</button>
           </div>
         </div>
 
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="tabProducts">Products (<span id="tabProdCount">0</span>)</button>
-          <button type="button" class="tab-btn" data-tab="tabSuppliers">Suppliers (<span id="tabSupCount">0</span>)</button>
-          <button type="button" class="tab-btn" data-tab="tabWarehouses">Warehouses (<span id="tabWhCount">0</span>)</button>
-          <button type="button" class="tab-btn" data-tab="tabFleet">Fleet &amp; ETA</button>
+        <div class="tabs" role="tablist" aria-label="Configuration sections">
+          <button type="button" class="tab-btn active" role="tab" id="tabBtnProducts" aria-selected="true" aria-controls="tabProducts" data-tab="tabProducts">1. Items (<span id="tabProdCount">0</span>)</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnSuppliers" aria-selected="false" aria-controls="tabSuppliers" data-tab="tabSuppliers">2. Sellers (<span id="tabSupCount">0</span>)</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnWarehouses" aria-selected="false" aria-controls="tabWarehouses" data-tab="tabWarehouses">3. Storage (<span id="tabWhCount">0</span>)</button>
+          <button type="button" class="tab-btn" role="tab" id="tabBtnFleet" aria-selected="false" aria-controls="tabFleet" data-tab="tabFleet">4. Trucks &amp; Dock</button>
         </div>
 
-        <!-- TAB 1: PRODUCTS (BOM) -->
-        <div class="tab-pane active" id="tabProducts">
+        <!-- TAB 1: ITEMS -->
+        <div class="tab-pane active" role="tabpanel" id="tabProducts" aria-labelledby="tabBtnProducts">
+          <div class="edit-banner" id="prodEditBanner" hidden>
+            <span><strong>Editing Item:</strong> <span id="prodEditingLabel"></span></span>
+            <button type="button" class="btn btn-secondary btn-sm" id="cancelEditProdBtn">Cancel Edit</button>
+          </div>
+
           <div class="grid-2">
             <div class="field">
-              <label for="prodName">Product / SKU Name</label>
-              <input id="prodName" placeholder="e.g. Precision Castings">
+              <label for="prodName">Item / Material Name</label>
+              <input id="prodName" placeholder="e.g. Aluminum Castings">
             </div>
             <div class="field">
-              <label for="prodCode">SKU Code</label>
-              <input id="prodCode" placeholder="e.g. SKU-101">
+              <label for="prodCode">Short Code</label>
+              <input id="prodCode" placeholder="e.g. ITEM-1">
             </div>
             <div class="field">
-              <label for="prodDemand">Monthly Demand (units)</label>
-              <input id="prodDemand" type="number" min="1" step="100" value="8000">
+              <label for="prodDemand">Monthly Demand (whole pieces)</label>
+              <input id="prodDemand" type="number" min="1" step="1" value="8000">
             </div>
             <div class="field">
-              <label for="prodFreight">Freight Rate (₹ / km / unit)</label>
-              <input id="prodFreight" type="number" min="0" step="0.05" value="0.85">
+              <label for="prodOrderQty">Shipment Batch Size (pieces / order)</label>
+              <input id="prodOrderQty" type="number" min="1" step="1" value="2000">
+              <small>Determines how many truck trips run per month</small>
+            </div>
+            <div class="field">
+              <label for="prodHoldingPct">Annual Inventory Holding Cost (%)</label>
+              <input id="prodHoldingPct" type="number" min="0" max="200" step="1" value="18">
+              <small>Capital, insurance &amp; spoilage % per year</small>
+            </div>
+            <div class="field">
+              <label for="prodSafetyDays">Buffer / Safety Stock (days)</label>
+              <input id="prodSafetyDays" type="number" min="0" max="365" step="1" value="7">
+              <small>Buffer stock needed to prevent stock-outs</small>
+            </div>
+            <div class="field">
+              <label for="prodStockoutPenalty">Stock-Out Risk Cost (₹ / piece / late hr)</label>
+              <input id="prodStockoutPenalty" type="number" min="0" step="0.5" value="2.5">
+              <small>Line-stoppage penalty on long/unreliable routes</small>
+            </div>
+            <div class="field">
+              <label for="prodSqftPerUnit">Storage Space per 1,000 Pieces (sq.ft.)</label>
+              <input id="prodSqftPerUnit" type="number" min="1" step="1" value="450">
+              <small>Used to verify warehouse &amp; factory capacity</small>
             </div>
           </div>
+
           <div style="margin-top:11px">
-            <button type="button" class="btn btn-primary" id="addProdBtn" style="width:100%">+ Add Sourced Product</button>
+            <button type="button" class="btn btn-primary" id="addProdBtn" style="width:100%">+ Save This Item</button>
           </div>
           <div style="margin-top:14px;overflow-x:auto" id="prodTableWrap"></div>
         </div>
 
-        <!-- TAB 2: SUPPLIERS PER PRODUCT -->
-        <div class="tab-pane" id="tabSuppliers">
+        <!-- TAB 2: SELLERS -->
+        <div class="tab-pane" role="tabpanel" id="tabSuppliers" aria-labelledby="tabBtnSuppliers">
+          <div class="edit-banner" id="supEditBanner" hidden>
+            <span><strong>Editing Seller:</strong> <span id="supEditingLabel"></span></span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-amber btn-sm" id="repinSupBtn">Re-Pin on Map</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelEditSupBtn">Cancel</button>
+            </div>
+          </div>
+
           <div class="grid-2">
             <div class="field">
-              <label for="supProduct">Supplied Product</label>
+              <label for="supProduct">Supplied Item</label>
               <select id="supProduct"></select>
             </div>
             <div class="field">
-              <label for="supName">Supplier Name</label>
-              <input id="supName" placeholder="e.g. Hosur Precision Parts">
-            </div>
-            <div class="field">
-              <label for="supPrice">Material Unit Price (₹ / unit)</label>
-              <input id="supPrice" type="number" min="0" step="1" value="420">
-            </div>
-            <div class="field">
-              <label for="supRel">Reliability &amp; SLA Score (1–10)</label>
-              <input id="supRel" type="number" min="1" max="10" value="8">
-            </div>
-            <div class="field">
-              <label for="supLat">Latitude</label>
-              <input id="supLat" type="number" step="any" value="12.740900">
-            </div>
-            <div class="field">
-              <label for="supLon">Longitude</label>
-              <input id="supLon" type="number" step="any" value="77.825300">
+              <label for="supName">Seller / Company Name</label>
+              <input id="supName" placeholder="e.g. Hosur Metal Works">
             </div>
           </div>
+
+          <div class="field" style="margin-top:10px">
+            <label for="supAddress">Seller Address (Press Enter to Search Matches)</label>
+            <div style="display:flex;gap:6px">
+              <input id="supAddress" value="Hosur, Tamil Nadu" placeholder="e.g. SIPCOT Industrial Complex, Hosur">
+              <button type="button" class="btn btn-secondary btn-sm" id="locateSupBtn" style="white-space:nowrap">Find Matches</button>
+            </div>
+            <small id="supResolvedHint">Pinned: Hosur, Tamil Nadu</small>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px">
+            <div class="field">
+              <label for="supPrice">Item Price from Seller (₹ / piece)</label>
+              <input id="supPrice" type="number" min="0" step="0.5" value="420">
+            </div>
+            <div class="field">
+              <label for="supRel">On-Time Reliability (1–10)</label>
+              <input id="supRel" type="number" min="1" max="10" step="1" value="8">
+            </div>
+            <div class="field">
+              <label for="supTrafficPct">Inbound Traffic Delay Buffer (%)</label>
+              <input id="supTrafficPct" type="number" min="0" max="200" step="1" value="15">
+              <small>Extra % transit time added for road congestion</small>
+            </div>
+            <div class="field">
+              <label for="supAllowedVehicles">Candidate Vehicles to Compare</label>
+              <select id="supAllowedVehicles">
+                <option value="ALL" selected>Auto-Pick Best Vehicle (Compare All 4)</option>
+                <option value="lcv">Only Medium Truck (LCV - 3,000 pcs)</option>
+                <option value="hcv">Only Heavy Lorry (HCV - 8,000 pcs)</option>
+                <option value="trailer">Only 40ft Trailer (15,000 pcs)</option>
+                <option value="tempo">Only Mini Tempo (1,000 pcs)</option>
+              </select>
+              <small>App tests each allowed truck &amp; picks best</small>
+            </div>
+          </div>
+
           <div style="margin-top:11px">
-            <button type="button" class="btn btn-amber" id="addSupBtn" style="width:100%">+ Add Supplier for Product</button>
+            <button type="button" class="btn btn-amber" id="addSupBtn" style="width:100%">+ Save This Seller</button>
           </div>
 
           <div style="margin-top:14px;overflow-x:auto" id="supTableWrap"></div>
         </div>
 
-        <!-- TAB 3: WAREHOUSES (INCLUDING ON-SITE HUB) -->
-        <div class="tab-pane" id="tabWarehouses">
+        <!-- TAB 3: STORAGE (FACTORY & EXTERNAL WAREHOUSES) -->
+        <div class="tab-pane" role="tabpanel" id="tabWarehouses" aria-labelledby="tabBtnWarehouses">
           <div style="background:var(--violet-50);border:1px solid #ddd6fe;border-radius:9px;padding:9px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-            <span style="font-size:12px;color:#4c1d95"><strong>Keep inventory on-site?</strong> Add your Hub as a zero-outbound warehouse:</span>
-            <button type="button" class="btn btn-violet btn-sm" id="sameAsHubBtn">Same as Your Hub</button>
+            <span style="font-size:12px;color:#4c1d95"><strong>Compare Factory Storage:</strong> Add your factory with its real floor rent &amp; capacity:</span>
+            <button type="button" class="btn btn-violet btn-sm" id="sameAsHubBtn">+ Add Factory Storage</button>
+          </div>
+
+          <div class="edit-banner" id="whEditBanner" hidden>
+            <span><strong>Editing Storage:</strong> <span id="whEditingLabel"></span></span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-amber btn-sm" id="repinWhBtn">Re-Pin on Map</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelEditWhBtn">Cancel</button>
+            </div>
           </div>
 
           <div class="grid-2">
             <div class="field">
-              <label for="whName">Candidate Warehouse Name</label>
+              <label for="whName">Storage / Warehouse Name</label>
               <input id="whName" placeholder="e.g. Sriperumbudur Logistics Park">
             </div>
             <div class="field">
-              <label for="whArea">Facility Area (sq.ft.)</label>
-              <input id="whArea" type="number" min="500" step="500" value="25000">
-            </div>
-            <div class="field">
-              <label for="whLat">Latitude</label>
-              <input id="whLat" type="number" step="any" value="12.969800">
-            </div>
-            <div class="field">
-              <label for="whLon">Longitude</label>
-              <input id="whLon" type="number" step="any" value="79.946200">
-            </div>
-            <div class="field">
-              <label for="whLand">Land / Lease Cost (₹ / sq.ft.)</label>
-              <input id="whLand" type="number" min="0" value="1450">
-            </div>
-            <div class="field">
-              <label for="whLabour">Labour Availability (1–10)</label>
-              <input id="whLabour" type="number" min="1" max="10" value="7">
-            </div>
-            <div class="field">
-              <label for="whInfra">Infrastructure Score (1–10)</label>
-              <input id="whInfra" type="number" min="1" max="10" value="7">
-            </div>
-            <div class="field">
-              <label for="whExp">Expansion Potential (1–10)</label>
-              <input id="whExp" type="number" min="1" max="10" value="8">
+              <label for="whIsFactory">Storage Type</label>
+              <select id="whIsFactory">
+                <option value="external" selected>External Regional Warehouse</option>
+                <option value="factory">My Factory / On-Site Hub (0 km outbound)</option>
+              </select>
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap">
-            <button type="button" class="btn btn-secondary" id="osmScanBtn">Scan 5 km Infra (OSM)</button>
-            <button type="button" class="btn btn-primary" id="addWhBtn" style="flex:1">+ Add Candidate Warehouse</button>
+          <div class="field" style="margin-top:10px">
+            <label for="whAddress">Storage Address (Press Enter to Search Matches)</label>
+            <div style="display:flex;gap:6px">
+              <input id="whAddress" value="Sriperumbudur, Tamil Nadu" placeholder="e.g. Sriperumbudur, Kanchipuram">
+              <button type="button" class="btn btn-secondary btn-sm" id="locateWhBtn" style="white-space:nowrap">Find Matches</button>
+            </div>
+            <small id="whResolvedHint">Pinned: Sriperumbudur, Tamil Nadu</small>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px">
+            <div class="field">
+              <label for="whArea">Available Floor Area (sq.ft.)</label>
+              <input id="whArea" type="number" min="0" step="100" value="25000">
+              <small>Must fit required buffer &amp; cycle inventory</small>
+            </div>
+            <div class="field">
+              <label for="whMonthlyRent">Monthly Rent / Opportunity Cost (₹ / sq.ft. / mo)</label>
+              <input id="whMonthlyRent" type="number" min="0" step="1" value="28">
+              <small>Multiplied across all months in planning horizon</small>
+            </div>
+            <div class="field">
+              <label for="whBulkDiscountPct">Bulk / Full-Truck Consolidation Savings (%)</label>
+              <input id="whBulkDiscountPct" type="number" min="0" max="50" step="1" value="8">
+              <small>Supplier bulk discount &amp; milk-run savings at warehouse</small>
+            </div>
+            <div class="field">
+              <label for="whLeadTimeReductionPct">Safety-Stock Buffer Reduction (%)</label>
+              <input id="whLeadTimeReductionPct" type="number" min="0" max="80" step="5" value="35">
+              <small>Local warehouse cuts factory stock-out buffer need</small>
+            </div>
+            <div class="field">
+              <label for="whInfra">Facility &amp; Highway Quality (1–10)</label>
+              <input id="whInfra" type="number" min="1" max="10" step="1" value="8">
+            </div>
+            <div class="field">
+              <label for="whLabour">Labour &amp; Expansion Score (1–10)</label>
+              <input id="whLabour" type="number" min="1" max="10" step="1" value="8">
+            </div>
+          </div>
+
+          <div style="margin-top:11px">
+            <button type="button" class="btn btn-primary" id="addWhBtn" style="width:100%">+ Save Storage Location</button>
           </div>
 
           <div style="margin-top:14px;overflow-x:auto" id="whTableWrap"></div>
         </div>
 
-        <!-- TAB 4: FLEET & ETA -->
-        <div class="tab-pane" id="tabFleet">
+        <!-- TAB 4: TRUCKS, DOCK & HORIZON -->
+        <div class="tab-pane" role="tabpanel" id="tabFleet" aria-labelledby="tabBtnFleet">
           <div class="grid-2">
             <div class="field">
-              <label for="fleetProfile">Commercial Vehicle &amp; Traffic Buffer</label>
-              <select id="fleetProfile">
-                <option value="1.12" selected>Medium Truck (LCV) — +12% transit buffer</option>
-                <option value="1.22">Heavy Multi-Axle (HCV) — +22% buffer</option>
-                <option value="1.35">Peak Urban Congestion — +35% buffer</option>
+              <label for="outboundVehicle">Warehouse &rarr; Factory Shuttle Vehicle</label>
+              <select id="outboundVehicle">
+                <option value="lcv" selected>Medium Truck (LCV - 3,000 pcs, ₹42/km)</option>
+                <option value="hcv">Heavy Lorry (HCV - 8,000 pcs, ₹68/km)</option>
+                <option value="tempo">Mini Tempo (1,000 pcs, ₹26/km)</option>
               </select>
+              <small>Used only on W&rarr;H leg (never uses seller's vehicle)</small>
             </div>
             <div class="field">
-              <label for="dockDwell">External Warehouse Cross-Dock (mins)</label>
-              <input id="dockDwell" type="number" min="0" step="15" value="90">
-              <small>Off-site unloading, QC &amp; dispatch</small>
+              <label for="outboundTrafficPct">Warehouse &rarr; Factory Traffic Buffer (%)</label>
+              <input id="outboundTrafficPct" type="number" min="0" max="200" step="1" value="15">
+              <small>Extra % travel time on final shuttle leg</small>
             </div>
             <div class="field">
-              <label for="hubDirectDwell">On-Site Hub Receiving Dwell (mins)</label>
-              <input id="hubDirectDwell" type="number" min="0" step="10" value="35">
-              <small>Direct plant dock receiving when stored at Hub</small>
+              <label for="dockDwell">Warehouse Cross-Dock Handling (mins)</label>
+              <input id="dockDwell" type="number" min="0" step="5" value="75">
             </div>
             <div class="field">
-              <label for="planningYears">TCO Horizon (Years)</label>
-              <input id="planningYears" type="number" min="1" max="15" step="1" value="5">
-              <small>Amortizes warehouse facility cost vs. freight</small>
+              <label for="hubDirectDwell">Factory Direct Dock Receiving (mins)</label>
+              <input id="hubDirectDwell" type="number" min="0" step="5" value="40">
+            </div>
+            <div class="field">
+              <label for="planningYears">Planning Horizon (Years)</label>
+              <input id="planningYears" type="number" min="1" max="20" step="1" value="3">
+              <small>Total years used to multiply monthly rent &amp; spend</small>
+            </div>
+            <div class="field">
+              <label for="truckSpeedFactor">Commercial Truck Speed Ratio</label>
+              <select id="truckSpeedFactor">
+                <option value="0.78" selected>Standard Commercial Truck (78% of car speed)</option>
+                <option value="0.68">Heavy Loaded Lorry (68% of car speed)</option>
+                <option value="0.88">Express Light Van (88% of car speed)</option>
+              </select>
+              <small>Adjusts OSRM car travel time to realistic truck speed</small>
             </div>
           </div>
         </div>
 
-        <div class="status-bar" id="panelStatus">
-          Tip: Click "Same as Your Hub" to evaluate keeping inventory inside your own Hub alongside external warehouses.
+        <div class="status-bar" id="panelStatus" role="status" aria-live="polite">
+          Ready. All inputs validate whole numbers and ranges automatically.
         </div>
       </div>
     </section>
@@ -305,19 +482,22 @@
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">3</span>
-          <h2>TOPSIS Multi-Criteria Weights</h2>
+          <h2>Best-Balanced Ranking Weights (Non-Overlapping)</h2>
         </div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="btn btn-secondary btn-sm" id="equalWeightsBtn">Equal</button>
-          <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">Reset All</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="equalWeightsBtn">Make Equal</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clearAllBtn">Clear Everything</button>
         </div>
       </div>
 
       <div class="card-body">
+        <p style="margin:0 0 10px;font-size:12px;color:var(--ink-secondary)">
+          Each criterion measures a distinct dimension (no double-counting of cost or transit time):
+        </p>
         <div class="weight-list" id="weightSliders"></div>
 
-        <button type="button" class="btn btn-success" id="runAnalysisBtn" style="width:100%;margin-top:14px;padding:11px">
-          Optimize All Products, Suppliers &amp; Storage Sites
+        <button type="button" class="btn btn-success" id="runAnalysisBtn" style="width:100%;margin-top:14px;padding:12px;font-size:14px">
+          Find Cheapest, Fastest &amp; Best-Balanced Routes
         </button>
       </div>
     </section>
@@ -326,13 +506,19 @@
 
 </main>
 
-<footer>
-  <span>WarehouseIQ Decision Support &bull; Powered by Leaflet, Esri World Street Map, OpenStreetMap &amp; OSRM</span>
-  <span>Note: Estimated road distances, commercial transit buffers, and infrastructure proxies should be verified against carrier SLAs and local facility quotes.</span>
+<footer class="site-footer">
+  <div>
+    <strong>WarehouseIQ Studio</strong> &bull; Two-Echelon Supply Chain Modeling Workbench
+  </div>
+  <div class="privacy-notice">
+    <strong>Privacy &amp; Data Notice:</strong> Addresses you search or enter are sent to third-party OpenStreetMap (Nominatim) geocoding and OSRM routing services to calculate coordinates and road distances. All scenario data is stored locally in your browser.
+  </div>
 </footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>
