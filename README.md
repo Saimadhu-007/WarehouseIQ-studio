@@ -2,66 +2,10 @@
 
 **Two-Echelon Supply Corridor, Fleet Consolidation & Storage Decision Studio**
 
-WarehouseIQ Studio is a modular, browser-based supply chain modeling application that evaluates two-echelon sourcing and storage networks ($Sellers \times Storage \rightarrow Factory$). It compares storing inventory directly at your factory against consolidating through external regional warehouses across total annual cost, transit time, and multi-criteria TOPSIS scores.
+WarehouseIQ Studio is a browser-based supply chain modeling application that evaluates two-echelon sourcing and storage networks ($Sellers \times Storage \rightarrow Factory$).
 
----
+## Zero-Setup Usage (Works via `file://` & GitHub Pages — Zero API Keys)
 
-## What the Application Does
-
-- **Realistic Two-Echelon Cost & Inventory Model:**
-  - Models **discrete truck trips** using fixed per-trip dispatch costs, per-km rates, vehicle payload capacities, and shipment batch sizes.
-  - Compares candidate inbound vehicles (**Mini Tempo**, **Medium LCV**, **Heavy HCV**, and **40ft Trailer**) per seller and selects the optimal truck for each corridor.
-  - Incorporates **annual inventory holding cost**, **safety-stock buffer days**, **stock-out risk penalties**, **bulk consolidation discounts**, and **monthly floor rent multiplied across your multi-year planning horizon**.
-  - Enforces **available floor area (sq.ft.)** checks against required cycle + buffer inventory.
-- **Three Distinct Decision Lenses:** Separately reports the **Cheapest**, **Fastest**, and **Best-Balanced (TOPSIS)** route for each item so trade-offs are transparent.
-- **Address Matching & Honest Routing:**
-  - Uses OpenStreetMap Nominatim (rate-limited to 1 request/second with country bias and multi-match selection) to convert street/city addresses into coordinates.
-  - Uses OSRM driving routes (with concurrency limiting and commercial truck speed adjustments) and visibly tags any route with an **Estimated** badge if OSRM falls back to straight-line estimation.
-- **Full Inline Editing & Stale-State Protection:** Edit any saved Item, Seller, or Storage site anytime; stale results and CSV exports are automatically invalidated whenever inputs change.
-
----
-
-## Repository Structure
-
-```text
-WarehouseIQ-studio/
-├── index.html          # Main application layout, accessible modal, and 5-step guide
-├── style.css           # Responsive grid styling, focus indicators, and chart layout
-├── js/
-│   ├── app.js          # UI controller, map interactions, and accessible modal management
-│   ├── model.js        # Two-echelon cost/inventory math, Pareto frontier, and TOPSIS solver
-│   ├── routing.js      # Rate-limited Nominatim geocoder and concurrency-capped OSRM router
-│   ├── storage.js      # Schema-versioned localStorage persistence and data migration
-│   └── vehicles.js     # Commercial truck definitions and discrete trip freight calculator
-├── tests/
-│   └── model.test.js   # Unit tests for freight trips, holding/rent math, TOPSIS, and migration
-├── README.md           # Documentation and GitHub Pages deployment guide
-├── LICENSE             # MIT License
-└── .gitignore          # Standard OS and editor ignore rules
-```
-
----
-
-## Running Locally & Running Tests
-
-Because `index.html` uses ES modules (`<script type="module">`), serve the folder over a local HTTP server:
-
-```bash
-# Start a local static server
-python3 -m http.server 8080
-# Open http://localhost:8080 in your browser
-
-# Run unit tests (Node.js 18+)
-node --test tests/model.test.js
-```
-
----
-
-## Deploying Live on GitHub Pages
-
-1. Push all files and folders (`index.html`, `style.css`, `js/`, `tests/`, `README.md`, `LICENSE`, `.gitignore`) to the **root** of your public GitHub repository (`WarehouseIQ-studio`).
-2. Open your repository on GitHub and click **Settings** in the top navigation bar.
-3. In the left sidebar under **Code and automation**, click **Pages**.
-4. Under **Build and deployment → Source**, select **Deploy from a branch**.
-5. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
-6. Wait ~60 seconds and refresh the **Settings → Pages** screen to copy your live URL (`https://<your-username>.github.io/WarehouseIQ-studio/`).
+- **No API Keys or Referer Blocks:** Uses keyless public **Esri World Street Map** (`server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}`) with automatic fallback to **Esri World Topo Map** and **USGS Imagery**, avoiding `tile.openstreetmap.org` 403 Referer blocks on `file://` and third-party apps as well as Carto API key watermarks.
+- **Double-Click `index.html`:** All styles and application modules are self-contained inside `index.html`, so every button, tab, demo scenario, and calculation works immediately when opened directly from your file explorer (`file://`) or hosted on GitHub Pages.
+- **Deploy on GitHub Pages:** Upload `index.html` (and optionally `js/`, `tests/`, `style.css`) to the root of your public GitHub repository (`WarehouseIQ-studio`) and enable GitHub Pages on branch `main` (`/ (root)`).
