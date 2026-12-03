@@ -65,10 +65,3 @@ node --test tests/model.test.js
 4. Under **Build and deployment → Source**, select **Deploy from a branch**.
 5. Select branch **`main`** and folder **`/ (root)`**, then click **Save**.
 6. Wait ~60 seconds and refresh the **Settings → Pages** screen to copy your live URL (`https://<your-username>.github.io/WarehouseIQ-studio/`).
-
----
-
-## Third-Party Services & Privacy
-
-- **Map Tiles:** Carto Positron / Voyager raster tiles (`basemaps.cartocdn.com`) with OpenStreetMap attribution.
-- **Geocoding & Routing:** Public OpenStreetMap Nominatim and OSRM demo APIs are queried when you search addresses or calculate routes. For high-volume commercial deployments, replace the endpoint URLs in `js/routing.js` with self-hosted or keyed instances.

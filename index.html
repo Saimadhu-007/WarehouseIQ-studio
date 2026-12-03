@@ -29,9 +29,9 @@
   </div>
 </div>
 
-<!-- LEAFLET UNAVAILABLE BANNER -->
+<!-- LEAFLET / MODULE UNAVAILABLE BANNER -->
 <div class="fatal-banner" id="fatalBanner" role="alert" hidden>
-  <strong>Map Engine Failed to Load:</strong> Leaflet could not be loaded from the CDN. Please check your internet connection or firewall settings and reload the page. Interactive controls have been disabled.
+  <strong>Application Module or Map Engine Error:</strong> Please ensure you are opening this app via HTTP/HTTPS (GitHub Pages or <code>python3 -m http.server</code>) rather than double-clicking <code>index.html</code> directly, and check your internet connection.
 </div>
 
 <header class="topbar">
@@ -518,6 +518,17 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
         crossorigin=""></script>
+<script>
+  window.__WIQ_BOOTED = false;
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      if (!window.__WIQ_BOOTED) {
+        const banner = document.getElementById('fatalBanner');
+        if (banner) banner.hidden = false;
+      }
+    }, 600);
+  });
+</script>
 <script type="module" src="js/app.js"></script>
 
 </body>

@@ -49,7 +49,6 @@ body {
   border:0;
 }
 
-/* VISIBLE FOCUS RING FOR ACCESSIBILITY */
 :focus-visible {
   outline:3px solid #2563eb;
   outline-offset:2px;
@@ -64,7 +63,6 @@ body {
   text-align:center;
 }
 
-/* MODAL DIALOG */
 .modal-backdrop {
   position:fixed;
   inset:0;
@@ -126,7 +124,6 @@ body {
 
 .modal-actions .btn { min-width:120px; padding:10px 18px; font-size:14px; }
 
-/* TOPBAR */
 .topbar {
   background:linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
   color:#fff;
@@ -175,7 +172,6 @@ body {
 
 .dot { width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981; }
 
-/* GUIDE BANNER */
 .guide-banner { max-width:1620px; margin:16px auto 0; padding:0 22px; }
 .guide-banner.collapsed .guide-steps { display:none; }
 
@@ -219,7 +215,6 @@ body {
 .guide-step strong { display:block; font-size:13px; color:var(--ink); margin-bottom:4px; }
 .guide-step p { margin:0; font-size:12px; color:var(--ink-secondary); line-height:1.45; }
 
-/* KPI STRIP */
 .kpi-strip {
   max-width:1620px;
   margin:16px auto 0;
@@ -332,7 +327,6 @@ body {
 
 .search-group { display:flex; flex:1; min-width:200px; gap:6px; }
 
-/* GEOCODER CANDIDATE PICKER */
 .geocode-picker {
   background:#eff6ff;
   border-bottom:1px solid #bfdbfe;
@@ -550,7 +544,6 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .pill-violet { background:var(--violet-50); color:var(--violet-600); border:1px solid #ddd6fe; }
 .pill-red { background:var(--red-50); color:var(--red-600); border:1px solid #fecaca; }
 
-/* THREE-WINNER COMPARISON CARDS */
 .winner-trio {
   display:grid;
   grid-template-columns:repeat(3, 1fr);
@@ -591,7 +584,6 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .filter-bar label { font-size:12px; font-weight:600; color:var(--ink-secondary); }
 .filter-bar select { width:auto; min-width:220px; padding:6px 10px; font-size:12.5px; }
 
-/* PARETO SCATTER PLOT */
 .pareto-card {
   background:#ffffff;
   border:1px solid var(--border);
