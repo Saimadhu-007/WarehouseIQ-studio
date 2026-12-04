@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>WarehouseIQ | Two-Echelon Supply Chain &amp; Storage Decision Studio</title>
+<title>WarehouseIQ | Global Multi-Modal Supply Chain &amp; Storage Decision Studio</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +29,8 @@
   --amber-200:#fde68a;
   --violet-600:#7c3aed;
   --violet-50:#f5f3ff;
+  --sky-600:#0284c7;
+  --sky-50:#f0f9ff;
   --red-600:#dc2626;
   --red-50:#fef2f2;
   --bg:#f1f5f9;
@@ -152,6 +154,7 @@ body {
   position:sticky;
   top:0;
   z-index:1000;
+  flex-wrap:wrap;
 }
 
 .brand { display:flex; align-items:center; gap:12px; }
@@ -172,7 +175,23 @@ body {
 .brand h1 { margin:0; font-size:18px; font-weight:700; letter-spacing:-.3px; }
 .brand p { margin:1px 0 0; font-size:12px; color:#94a3b8; }
 
-.topbar-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.topbar-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+.topbar-select {
+  width:auto;
+  min-width:105px;
+  padding:5px 9px;
+  font-size:12px;
+  border-radius:7px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+}
+
+.topbar-select option {
+  color:#0f172a;
+  background:#ffffff;
+}
 
 .status-chip {
   display:inline-flex;
@@ -397,7 +416,7 @@ body {
   color:var(--ink-secondary);
 }
 
-.legend { display:flex; gap:14px; align-items:center; font-size:11.5px; flex-wrap:wrap; }
+.legend { display:flex; gap:12px; align-items:center; font-size:11.5px; flex-wrap:wrap; }
 .legend span { display:inline-flex; align-items:center; gap:5px; }
 .swatch { width:11px; height:11px; border-radius:50%; display:inline-block; }
 
@@ -435,6 +454,8 @@ input, select {
 .btn-ghost:hover:not(:disabled) { background:rgba(255,255,255,.2); }
 .btn-amber { background:var(--amber-50); color:#92400e; border:1px solid var(--amber-200); }
 .btn-amber:hover:not(:disabled) { background:#fef3c7; }
+.btn-sky { background:var(--sky-50); color:#0369a1; border:1px solid #bae6fd; }
+.btn-sky:hover:not(:disabled) { background:#e0f2fe; }
 .btn-violet { background:var(--violet-50); color:var(--violet-600); border:1px solid #ddd6fe; }
 .btn-violet:hover:not(:disabled) { background:#ede9fe; }
 .btn-success { background:var(--emerald-600); color:#fff; }
@@ -555,10 +576,59 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 }
 
 .pill-blue { background:var(--blue-50); color:var(--blue-700); }
+.pill-sky { background:var(--sky-50); color:#0369a1; border:1px solid #bae6fd; }
 .pill-green { background:var(--emerald-50); color:var(--emerald-600); border:1px solid var(--emerald-200); }
 .pill-amber { background:var(--amber-50); color:var(--amber-600); border:1px solid var(--amber-200); }
 .pill-violet { background:var(--violet-50); color:var(--violet-600); border:1px solid #ddd6fe; }
 .pill-red { background:var(--red-50); color:var(--red-600); border:1px solid #fecaca; }
+
+.portfolio-banner {
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  padding:13px 15px;
+  margin-bottom:16px;
+}
+
+.portfolio-banner.over-cap {
+  background:#fef2f2;
+  border-color:#fecaca;
+}
+
+.portfolio-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:8px;
+}
+
+.portfolio-head h4 {
+  margin:0;
+  font-size:13.5px;
+  color:var(--navy-900);
+}
+
+.cap-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:8px;
+  margin-top:8px;
+}
+
+.cap-item {
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:12px;
+}
+
+.cap-item.exceeded {
+  border-color:#fca5a5;
+  background:#fff1f2;
+}
 
 .winner-trio {
   display:grid;
@@ -624,23 +694,6 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .pareto-svg-wrap svg { width:100%; height:auto; display:block; overflow:visible; }
 .pareto-point { cursor:pointer; }
 
-.pareto-tooltip {
-  position:absolute;
-  pointer-events:none;
-  background:var(--navy-950);
-  color:#fff;
-  padding:8px 11px;
-  border-radius:8px;
-  font-size:11.5px;
-  line-height:1.4;
-  box-shadow:0 8px 20px rgba(15,23,42,.25);
-  z-index:20;
-  opacity:0;
-  transform:translate(-50%, -112%);
-  transition:opacity .12s ease;
-  white-space:nowrap;
-}
-
 .ai-panel {
   background:#f8fafc;
   border:1px solid var(--border);
@@ -692,6 +745,15 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   color:var(--ink-secondary);
 }
 
+@keyframes wiqPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.wiq-draft-pin {
+  animation: wiqPulse 1.4s ease-in-out infinite;
+}
+
 @media (max-width: 1140px) {
   .workspace { grid-template-columns:1fr; }
   .kpi-strip { grid-template-columns:repeat(2, 1fr); }
@@ -722,7 +784,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 </div>
 
 <div class="fatal-banner" id="fatalBanner" role="alert" hidden>
-  <strong>Startup Error:</strong> JavaScript execution was blocked by your browser security settings. Please allow JavaScript for this page and reload.
+  <strong>Startup Error:</strong> JavaScript execution was blocked or encountered a script error. Please ensure JavaScript is enabled and reload.
 </div>
 
 <header class="topbar">
@@ -730,15 +792,25 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
     <div class="brand-logo" aria-hidden="true">WQ</div>
     <div>
       <h1>WarehouseIQ Studio</h1>
-      <p>Two-Echelon Supply Corridor, Fleet Consolidation &amp; Storage Decision Studio</p>
+      <p>Global Two-Echelon Supply Corridor (Road &bull; Air &bull; Sea) &amp; Storage Decision Studio</p>
     </div>
   </div>
 
   <div class="topbar-actions">
-    <span class="status-chip"><span class="dot" aria-hidden="true"></span> Esri Basemap + Nominatim + OSRM</span>
-    <button type="button" class="btn btn-ghost btn-sm" id="openGuideBtn">How to Use (5 Steps)</button>
-    <button type="button" class="btn btn-amber btn-sm" id="loadSampleBtn">Load Example Demo</button>
-    <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Download CSV Report</button>
+    <span class="status-chip"><span class="dot" aria-hidden="true"></span> Multi-Modal: Road + Air + Sea</span>
+    <select id="currencySelect" class="topbar-select" aria-label="Display currency">
+      <option value="INR" selected>INR (₹)</option>
+      <option value="USD">USD ($)</option>
+      <option value="EUR">EUR (€)</option>
+      <option value="GBP">GBP (£)</option>
+    </select>
+    <button type="button" class="btn btn-ghost btn-sm" id="openGuideBtn">How to Use</button>
+    <button type="button" class="btn btn-amber btn-sm" id="loadSampleBtn">Domestic Demo</button>
+    <button type="button" class="btn btn-sky btn-sm" id="loadGlobalSampleBtn">Global Air/Sea Demo</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">Export JSON</button>
+    <button type="button" class="btn btn-ghost btn-sm" id="importJsonBtn">Import JSON</button>
+    <input type="file" id="importJsonInput" accept=".json,application/json" hidden>
+    <button type="button" class="btn btn-ghost btn-sm" id="exportCsvBtn">Download CSV</button>
   </div>
 </header>
 
@@ -746,7 +818,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
   <div class="guide-header">
     <div>
       <h2>How to Use This Page (5 Simple Steps)</h2>
-      <p>Compare keeping inventory at your own factory versus using an external warehouse with bulk consolidation and safety stock.</p>
+      <p>Evaluate both domestic Road corridors and international Air Cargo / Ocean Sea Freight sourcing against factory vs. regional warehouse storage.</p>
     </div>
     <button type="button" class="btn btn-secondary btn-sm" id="toggleGuideBtn" aria-expanded="true" aria-controls="guideStepsGrid">Hide Steps</button>
   </div>
@@ -759,23 +831,23 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
     </div>
     <div class="guide-step">
       <span class="g-num">Step 2</span>
-      <strong>Add Items &amp; Inventory Rules</strong>
-      <p>In <b>1. Items</b>, enter monthly demand, holding cost, safety-stock buffer days, and stock-out risk penalty.</p>
+      <strong>Add Items &amp; Stochastic Rules</strong>
+      <p>In <b>1. Items</b>, enter monthly demand, demand variability (CV), service level, holding cost, and stock-out penalty.</p>
     </div>
     <div class="guide-step">
       <span class="g-num">Step 3</span>
-      <strong>Add Sellers &amp; Allowed Vehicles</strong>
-      <p>In <b>2. Sellers</b>, pick an item, match the seller address, set price, and select which trucks can run from that seller.</p>
+      <strong>Add Domestic or Global Sellers</strong>
+      <p>In <b>2. Sellers</b>, pick an item, match any global city/port, set price, and choose <b>Road, Air, Sea, or Auto-All</b>.</p>
     </div>
     <div class="guide-step">
       <span class="g-num">Step 4</span>
       <strong>Add Factory &amp; External Storage</strong>
-      <p>In <b>3. Storage</b>, add external warehouses (with bulk consolidation discount &amp; monthly rent) and/or your own factory space.</p>
+      <p>In <b>3. Storage</b>, add regional/port warehouses (with bulk consolidation discount &amp; monthly rent) and/or your factory space.</p>
     </div>
     <div class="guide-step">
       <span class="g-num">Step 5</span>
-      <strong>Compare Cheapest, Fastest &amp; Best-Balanced</strong>
-      <p>Click <b>Find Cheapest, Fastest &amp; Best-Balanced</b> to evaluate all valid <b>Sellers &times; Storage</b> routes.</p>
+      <strong>Compare Road, Air &amp; Sea Routes</strong>
+      <p>Click <b>Find Cheapest, Fastest &amp; Best-Balanced</b> to evaluate multi-modal corridors and shared warehouse floor area.</p>
     </div>
   </div>
 </section>
@@ -792,7 +864,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 
   <div class="kpi-card">
     <div class="kpi-meta">
-      <small>Best-Balanced Storage Strategy</small>
+      <small>Recommended Strategy</small>
       <strong id="kpiBestPair" style="font-size:15px">Waiting to Calculate</strong>
       <span id="kpiBestScore">Click the green button to start</span>
     </div>
@@ -803,7 +875,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
     <div class="kpi-meta">
       <small>Avg. Delivery Time (Best-Balanced)</small>
       <strong id="kpiBestEta">--</strong>
-      <span id="kpiBestClock">Includes truck speed &amp; dock time</span>
+      <span id="kpiBestClock">Includes transit speed &amp; port/dock dwell</span>
     </div>
     <div class="kpi-badge" style="background:var(--violet-50);color:var(--violet-600)" aria-hidden="true">ETA</div>
   </div>
@@ -812,9 +884,9 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
     <div class="kpi-meta">
       <small>Annual Network Cost (Best-Balanced)</small>
       <strong id="kpiBestCost">--</strong>
-      <span id="kpiAnnualSpend">Item + Freight + Holding + Rent</span>
+      <span id="kpiAnnualSpend">Item + Freight + Holding + Rent + Risk</span>
     </div>
-    <div class="kpi-badge" style="background:var(--amber-50);color:var(--amber-600)" aria-hidden="true">₹</div>
+    <div class="kpi-badge" id="kpiCurrencyBadge" style="background:var(--amber-50);color:var(--amber-600)" aria-hidden="true">₹</div>
   </div>
 </section>
 
@@ -826,7 +898,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">1</span>
-          <h2>Live Road Map</h2>
+          <h2>Live Global Multi-Modal Map</h2>
         </div>
         <div class="segmented" role="group" aria-label="Map click mode">
           <button type="button" class="seg-btn active" id="modeSupBtn">Pin Seller</button>
@@ -838,15 +910,17 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
       <div class="map-toolbar">
         <div class="search-group">
           <label for="searchInput" class="sr-only">Search address on map</label>
-          <input id="searchInput" placeholder="Search city, industrial area, or address (e.g. Sriperumbudur)...">
+          <input id="searchInput" placeholder="Search city, port, or address (e.g. Shenzhen, Busan, Sriperumbudur)...">
           <button type="button" class="btn btn-primary" id="searchBtn">Find on Map</button>
         </div>
-        <select id="countryBiasSelect" aria-label="Country search bias" style="width:auto;min-width:130px">
-          <option value="in" selected>Bias: India</option>
+        <select id="countryBiasSelect" aria-label="Country search bias" style="width:auto;min-width:140px">
+          <option value="" selected>Global (No Bias)</option>
+          <option value="in">Bias: India</option>
+          <option value="cn">Bias: China</option>
           <option value="us">Bias: USA</option>
-          <option value="gb">Bias: UK</option>
           <option value="de">Bias: Germany</option>
-          <option value="">Global (No Bias)</option>
+          <option value="kr">Bias: South Korea</option>
+          <option value="gb">Bias: UK</option>
         </select>
         <button type="button" class="btn btn-secondary" id="geoBtn">My GPS</button>
       </div>
@@ -862,12 +936,14 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
       <div id="map" role="region" aria-label="Interactive supply chain map"></div>
 
       <div class="map-footer">
-        <span id="mapBannerMsg" aria-live="polite">Type an address or click on the map to place a pin. Markers are keyboard-focusable (Tab + Enter).</span>
+        <span id="mapBannerMsg" aria-live="polite">Global search enabled by default. Click map or type any city/port to place a pin.</span>
         <div class="legend">
           <span><i class="swatch" style="background:#d97706"></i> Seller (S)</span>
           <span><i class="swatch" style="background:#2563eb"></i> Warehouse (W)</span>
-          <span><i class="swatch" style="background:#0f213a"></i> My Factory (H)</span>
-          <span><i class="swatch" style="background:#059669"></i> Best-Balanced Route</span>
+          <span><i class="swatch" style="background:#0f213a"></i> Factory (H)</span>
+          <span><i class="swatch" style="background:#059669"></i> Road</span>
+          <span><i class="swatch" style="background:#7c3aed"></i> Air Arc</span>
+          <span><i class="swatch" style="background:#0284c7"></i> Sea Lane</span>
         </div>
       </div>
     </section>
@@ -876,14 +952,14 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
       <div class="card-header">
         <div class="card-title">
           <span class="step-num">4</span>
-          <h2>Cheapest, Fastest &amp; Best-Balanced Results</h2>
+          <h2>Portfolio Capacity, Cheapest, Fastest &amp; Best-Balanced Results</h2>
         </div>
         <span class="pill pill-green" id="evalBadge">Ready</span>
       </div>
 
       <div class="card-body" id="resultsContainer">
         <div class="empty-state">
-          Click <strong>Load Example Demo</strong> in the top-right corner to run a realistic multi-item scenario, or enter your own Items, Sellers, and Storage sites on the right and click the green button.
+          Click <strong>Domestic Demo</strong> or <strong>Global Air/Sea Demo</strong> in the top bar to evaluate multi-modal routes, or enter your own Items, Sellers, and Storage sites on the right.
         </div>
       </div>
     </section>
@@ -946,7 +1022,22 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
             <div class="field">
               <label for="prodOrderQty">Shipment Batch Size (pieces / order)</label>
               <input id="prodOrderQty" type="number" min="1" step="1" value="2000">
-              <small>Determines how many truck trips run per month</small>
+              <small>Determines how many shipments run per month</small>
+            </div>
+            <div class="field">
+              <label for="prodDemandCv">Demand Variability (CV, 0.0–1.5)</label>
+              <input id="prodDemandCv" type="number" min="0" max="1.5" step="0.05" value="0.25">
+              <small>Std. dev. / mean demand for stochastic buffer</small>
+            </div>
+            <div class="field">
+              <label for="prodServiceLevel">Target Cycle Service Level</label>
+              <select id="prodServiceLevel">
+                <option value="1.28">90% Service Level (z = 1.28)</option>
+                <option value="1.65" selected>95% Service Level (z = 1.65)</option>
+                <option value="2.05">98% Service Level (z = 2.05)</option>
+                <option value="2.33">99% Service Level (z = 2.33)</option>
+              </select>
+              <small>Scales stochastic safety-stock cushion</small>
             </div>
             <div class="field">
               <label for="prodHoldingPct">Annual Inventory Holding Cost (%)</label>
@@ -954,19 +1045,19 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
               <small>Capital, insurance &amp; spoilage % per year</small>
             </div>
             <div class="field">
-              <label for="prodSafetyDays">Buffer / Safety Stock (days)</label>
+              <label for="prodSafetyDays">Min Policy Buffer (days)</label>
               <input id="prodSafetyDays" type="number" min="0" max="365" step="1" value="7">
-              <small>Buffer stock needed to prevent stock-outs</small>
+              <small>Floor buffer days before local WH reduction</small>
             </div>
             <div class="field">
-              <label for="prodStockoutPenalty">Stock-Out Risk Cost (₹ / piece / late hr)</label>
+              <label for="prodStockoutPenalty">Stock-Out Penalty (base ₹ / piece)</label>
               <input id="prodStockoutPenalty" type="number" min="0" step="0.5" value="2.5">
-              <small>Line-stoppage penalty on long/unreliable routes</small>
+              <small>Penalty applied to expected lead-time shortage</small>
             </div>
             <div class="field">
               <label for="prodSqftPerUnit">Storage Space per 1,000 Pieces (sq.ft.)</label>
               <input id="prodSqftPerUnit" type="number" min="1" step="1" value="450">
-              <small>Used to verify warehouse &amp; factory capacity</small>
+              <small>Summed across all items sharing a warehouse</small>
             </div>
           </div>
 
@@ -992,14 +1083,14 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
             </div>
             <div class="field">
               <label for="supName">Seller / Company Name</label>
-              <input id="supName" placeholder="e.g. Hosur Metal Works">
+              <input id="supName" placeholder="e.g. Shenzhen PowerCell Co.">
             </div>
           </div>
 
           <div class="field" style="margin-top:10px">
-            <label for="supAddress">Seller Address (Press Enter to Search Matches)</label>
+            <label for="supAddress">Seller Address / City / Port (Press Enter to Search Matches)</label>
             <div style="display:flex;gap:6px">
-              <input id="supAddress" value="Hosur, Tamil Nadu" placeholder="e.g. SIPCOT Industrial Complex, Hosur">
+              <input id="supAddress" value="Hosur, Tamil Nadu" placeholder="e.g. Shenzhen, China or Hosur, Tamil Nadu">
               <button type="button" class="btn btn-secondary btn-sm" id="locateSupBtn" style="white-space:nowrap">Find Matches</button>
             </div>
             <small id="supResolvedHint">Pinned: Hosur, Tamil Nadu</small>
@@ -1007,7 +1098,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 
           <div class="grid-2" style="margin-top:10px">
             <div class="field">
-              <label for="supPrice">Item Price from Seller (₹ / piece)</label>
+              <label for="supPrice">Item Price from Seller (base ₹ / piece)</label>
               <input id="supPrice" type="number" min="0" step="0.5" value="420">
             </div>
             <div class="field">
@@ -1015,20 +1106,27 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
               <input id="supRel" type="number" min="1" max="10" step="1" value="8">
             </div>
             <div class="field">
-              <label for="supTrafficPct">Inbound Traffic Delay Buffer (%)</label>
+              <label for="supTrafficPct">Road Congestion Buffer (%)</label>
               <input id="supTrafficPct" type="number" min="0" max="200" step="1" value="15">
-              <small>Extra % transit time added for road congestion</small>
+              <small>Applies to overland road segments</small>
             </div>
             <div class="field">
-              <label for="supAllowedVehicles">Candidate Vehicles to Compare</label>
+              <label for="supAllowedVehicles">Inbound Transport Mode &amp; Fleet (S&rarr;W)</label>
               <select id="supAllowedVehicles">
-                <option value="ALL" selected>Auto-Pick Best Vehicle (Compare All 4)</option>
-                <option value="lcv">Only Medium Truck (LCV - 3,000 pcs)</option>
-                <option value="hcv">Only Heavy Lorry (HCV - 8,000 pcs)</option>
-                <option value="trailer">Only 40ft Trailer (15,000 pcs)</option>
-                <option value="tempo">Only Mini Tempo (1,000 pcs)</option>
+                <option value="AUTO_ALL" selected>Auto Multi-Modal (Road + Air + Sea)</option>
+                <option value="ROAD_ALL">Road Only (Compare All 4 Trucks)</option>
+                <option value="AIR_ALL">Air Freight Only (Belly &amp; Freighter)</option>
+                <option value="SEA_ALL">Ocean Sea Freight Only (LCL &amp; FCL)</option>
+                <option value="lcv">Only Road Medium Truck (LCV - 3,000 pcs)</option>
+                <option value="hcv">Only Road Heavy Lorry (HCV - 8,000 pcs)</option>
+                <option value="trailer">Only Road 40ft Trailer (15,000 pcs)</option>
+                <option value="air_belly">Only Air Belly Cargo (5,000 pcs)</option>
+                <option value="air_freighter">Only Dedicated Air Freighter (25,000 pcs)</option>
+                <option value="sea_lcl">Only Ocean LCL Container (4,000 pcs)</option>
+                <option value="sea_fcl20">Only Ocean 20ft FCL (12,000 pcs)</option>
+                <option value="sea_fcl40">Only Ocean 40ft HC FCL (28,000 pcs)</option>
               </select>
-              <small>App tests each allowed truck &amp; picks best</small>
+              <small>Tests allowed Road, Air &amp; Sea carriers</small>
             </div>
           </div>
 
@@ -1056,12 +1154,12 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
           <div class="grid-2">
             <div class="field">
               <label for="whName">Storage / Warehouse Name</label>
-              <input id="whName" placeholder="e.g. Sriperumbudur Logistics Park">
+              <input id="whName" placeholder="e.g. Ennore Port FTWZ Hub">
             </div>
             <div class="field">
               <label for="whIsFactory">Storage Type</label>
               <select id="whIsFactory">
-                <option value="external" selected>External Regional Warehouse</option>
+                <option value="external" selected>External Regional / Port Warehouse</option>
                 <option value="factory">My Factory / On-Site Hub (0 km outbound)</option>
               </select>
             </div>
@@ -1080,17 +1178,17 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
             <div class="field">
               <label for="whArea">Available Floor Area (sq.ft.)</label>
               <input id="whArea" type="number" min="0" step="100" value="25000">
-              <small>Must fit required buffer &amp; cycle inventory</small>
+              <small>Checked against combined multi-item inventory</small>
             </div>
             <div class="field">
-              <label for="whMonthlyRent">Monthly Rent / Opportunity Cost (₹ / sq.ft. / mo)</label>
+              <label for="whMonthlyRent">Monthly Rent / Opportunity Cost (base ₹ / sq.ft.)</label>
               <input id="whMonthlyRent" type="number" min="0" step="1" value="28">
               <small>Multiplied across all months in planning horizon</small>
             </div>
             <div class="field">
-              <label for="whBulkDiscountPct">Bulk / Full-Truck Consolidation Savings (%)</label>
+              <label for="whBulkDiscountPct">Bulk / Full-Container Consolidation Savings (%)</label>
               <input id="whBulkDiscountPct" type="number" min="0" max="50" step="1" value="8">
-              <small>Supplier bulk discount &amp; milk-run savings at warehouse</small>
+              <small>Supplier bulk discount &amp; consolidation savings</small>
             </div>
             <div class="field">
               <label for="whLeadTimeReductionPct">Safety-Stock Buffer Reduction (%)</label>
@@ -1098,7 +1196,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
               <small>Local warehouse cuts factory stock-out buffer need</small>
             </div>
             <div class="field">
-              <label for="whInfra">Facility &amp; Highway Quality (1–10)</label>
+              <label for="whInfra">Facility, Port &amp; Highway Quality (1–10)</label>
               <input id="whInfra" type="number" min="1" max="10" step="1" value="8">
             </div>
             <div class="field">
@@ -1119,11 +1217,13 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
             <div class="field">
               <label for="outboundVehicle">Warehouse &rarr; Factory Shuttle Vehicle</label>
               <select id="outboundVehicle">
-                <option value="lcv" selected>Medium Truck (LCV - 3,000 pcs, ₹42/km)</option>
-                <option value="hcv">Heavy Lorry (HCV - 8,000 pcs, ₹68/km)</option>
-                <option value="tempo">Mini Tempo (1,000 pcs, ₹26/km)</option>
+                <option value="ALL" selected>Auto-Pick Best Shuttle Truck (Compare All 4)</option>
+                <option value="tempo">Only Mini Tempo (1,000 pcs)</option>
+                <option value="lcv">Only Medium Truck (LCV - 3,000 pcs)</option>
+                <option value="hcv">Only Heavy Lorry (HCV - 8,000 pcs)</option>
+                <option value="trailer">Only 40ft Trailer (15,000 pcs)</option>
               </select>
-              <small>Used only on W&rarr;H leg (never uses seller's vehicle)</small>
+              <small>Optimizes final road shuttle truck on W&rarr;H leg</small>
             </div>
             <div class="field">
               <label for="outboundTrafficPct">Warehouse &rarr; Factory Traffic Buffer (%)</label>
@@ -1156,7 +1256,7 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
         </div>
 
         <div class="status-bar" id="panelStatus" role="status" aria-live="polite">
-          Ready. All inputs validate whole numbers and ranges automatically.
+          Ready. Road, Air Freight, and Ocean Sea Freight corridors enabled.
         </div>
       </div>
     </section>
@@ -1191,10 +1291,10 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 
 <footer class="site-footer">
   <div>
-    <strong>WarehouseIQ Studio</strong> &bull; Two-Echelon Supply Chain Modeling Workbench
+    <strong>WarehouseIQ Studio</strong> &bull; Global Multi-Modal Two-Echelon Supply Chain Modeling Workbench
   </div>
   <div class="privacy-notice">
-    <strong>Privacy &amp; Data Notice:</strong> Addresses you search or enter are sent to third-party OpenStreetMap (Nominatim) geocoding and OSRM routing services to calculate coordinates and road distances. All scenario data is stored locally in your browser.
+    <strong>Privacy &amp; Data Notice:</strong> Addresses you search or enter are sent to third-party OpenStreetMap (Nominatim) geocoding and OSRM routing services to calculate coordinates and road distances. Air and Sea routes are computed locally using great-circle geodesic and maritime circuity models.
   </div>
 </footer>
 
@@ -1222,7 +1322,7 @@ if (typeof window.L === 'undefined') {
       el.innerHTML = '<div style="padding:10px 14px;background:#eff6ff;color:#1e3a8a;font-size:12px;border-bottom:1px solid #bfdbfe"><strong>Offline / Local Map View:</strong> Leaflet CDN unreachable; showing interactive coordinate canvas (click anywhere to pin).</div><svg id="wiqFallbackSvg" viewBox="0 0 800 500" style="width:100%;height:calc(100% - 38px);background:#e2e8f0;cursor:crosshair;display:block"></svg>';
       const svg = document.getElementById('wiqFallbackSvg');
       let center = [13.0067, 80.2206];
-      let zoom = 8;
+      let zoom = 5;
       const layers = [];
       const clickHandlers = [];
 
@@ -1278,7 +1378,7 @@ if (typeof window.L === 'undefined') {
       },
       divIcon(opts) { return opts; },
       marker(latlng, opts) {
-        return { _type: 'marker', _lat: latlng[0], _lon: latlng[1], _opts: opts || {}, bindPopup() { return this; }, addTo(g) { g._items.push(this); if (g._redraw) g._redraw(); return this; } };
+        return { _type: 'marker', _lat: latlng[0], _lon: latlng[1], _opts: opts || {}, bindPopup() { return this; }, openPopup() { return this; }, addTo(g) { g._items.push(this); if (g._redraw) g._redraw(); return this; } };
       },
       polyline(latlngs, opts) {
         return { _type: 'polyline', _latlngs: latlngs, _opts: opts || {}, bindPopup() { return this; }, addTo(g) { g._items.push(this); if (g._redraw) g._redraw(); return this; } };
@@ -1290,50 +1390,170 @@ if (typeof window.L === 'undefined') {
   })();
 }
 
+// === WIQ_BUNDLE_START ===
+const CURRENCIES = {
+  INR: { code: 'INR', symbol: '₹', rate: 1, name: 'INR (₹)' },
+  USD: { code: 'USD', symbol: '$', rate: 0.012, name: 'USD ($)' },
+  EUR: { code: 'EUR', symbol: '€', rate: 0.011, name: 'EUR (€)' },
+  GBP: { code: 'GBP', symbol: '£', rate: 0.0095, name: 'GBP (£)' }
+};
+
+function formatMoney(inrVal, currencyCode = 'INR') {
+  const cur = CURRENCIES[currencyCode] || CURRENCIES.INR;
+  const val = (Number(inrVal) || 0) * cur.rate;
+  if (cur.code === 'INR') {
+    if (val >= 1e7) return `₹${(val / 1e7).toFixed(2)} Cr`;
+    if (val >= 1e5) return `₹${(val / 1e5).toFixed(2)} L`;
+    return `₹${Math.round(val).toLocaleString('en-IN')}`;
+  }
+  if (val >= 1e6) return `${cur.symbol}${(val / 1e6).toFixed(2)}M`;
+  if (val >= 1e3) return `${cur.symbol}${(val / 1e3).toFixed(1)}k`;
+  return `${cur.symbol}${val.toFixed(2)}`;
+}
+
 const VEHICLES = {
+  // ROAD FLEET
   tempo: {
     id: 'tempo',
+    mode: 'road',
+    modeLabel: 'Road',
     name: 'Mini Tempo (1,000 pcs)',
     shortName: 'Mini Tempo',
     capacity: 1000,
     perKm: 26,
     fixedDispatch: 950,
-    speedMultiplier: 1.08
+    speedMultiplier: 1.08,
+    cruiseKmh: null,
+    terminalDwellHrs: 0
   },
   lcv: {
     id: 'lcv',
+    mode: 'road',
+    modeLabel: 'Road',
     name: 'Medium Truck (LCV - 3,000 pcs)',
     shortName: 'Medium LCV',
     capacity: 3000,
     perKm: 42,
     fixedDispatch: 1650,
-    speedMultiplier: 1.00
+    speedMultiplier: 1.00,
+    cruiseKmh: null,
+    terminalDwellHrs: 0
   },
   hcv: {
     id: 'hcv',
+    mode: 'road',
+    modeLabel: 'Road',
     name: 'Heavy Lorry (HCV - 8,000 pcs)',
     shortName: 'Heavy HCV',
     capacity: 8000,
     perKm: 68,
     fixedDispatch: 2800,
-    speedMultiplier: 0.90
+    speedMultiplier: 0.90,
+    cruiseKmh: null,
+    terminalDwellHrs: 0
   },
   trailer: {
     id: 'trailer',
     name: '40ft Trailer (15,000 pcs)',
+    mode: 'road',
+    modeLabel: 'Road',
     shortName: '40ft Trailer',
     capacity: 15000,
     perKm: 98,
     fixedDispatch: 4500,
-    speedMultiplier: 0.84
+    speedMultiplier: 0.84,
+    cruiseKmh: null,
+    terminalDwellHrs: 0
+  },
+
+  // AIR FREIGHT FLEET
+  air_belly: {
+    id: 'air_belly',
+    mode: 'air',
+    modeLabel: 'Air Freight',
+    name: 'Air Cargo Belly Hold (5,000 pcs)',
+    shortName: 'Air Belly Cargo',
+    capacity: 5000,
+    perKm: 135,
+    fixedDispatch: 28000, // Airport screening, AWB & origin/dest drayage
+    speedMultiplier: 1.0,
+    cruiseKmh: 760,
+    terminalDwellHrs: 14 // Export/import customs + airport cargo terminal handling
+  },
+  air_freighter: {
+    id: 'air_freighter',
+    mode: 'air',
+    modeLabel: 'Air Freight',
+    name: 'Dedicated Air Freighter (25,000 pcs)',
+    shortName: 'Air Freighter',
+    capacity: 25000,
+    perKm: 420,
+    fixedDispatch: 85000,
+    speedMultiplier: 1.0,
+    cruiseKmh: 810,
+    terminalDwellHrs: 18
+  },
+
+  // OCEAN SEA FREIGHT FLEET
+  sea_lcl: {
+    id: 'sea_lcl',
+    mode: 'sea',
+    modeLabel: 'Sea Freight',
+    name: 'Ocean LCL Shared Container (4,000 pcs)',
+    shortName: 'Ocean LCL',
+    capacity: 4000,
+    perKm: 14,
+    fixedDispatch: 24000, // CFS stuffing, port fees & customs clearance
+    speedMultiplier: 1.0,
+    cruiseKmh: 31, // ~16.7 knots effective commercial speed
+    terminalDwellHrs: 96 // 4 days port dwell & customs clearance
+  },
+  sea_fcl20: {
+    id: 'sea_fcl20',
+    mode: 'sea',
+    modeLabel: 'Sea Freight',
+    name: 'Ocean 20ft FCL Container (12,000 pcs)',
+    shortName: '20ft FCL Sea',
+    capacity: 12000,
+    perKm: 24,
+    fixedDispatch: 52000, // Port THC, bill of lading & port drayage
+    speedMultiplier: 1.0,
+    cruiseKmh: 34, // ~18.4 knots
+    terminalDwellHrs: 72 // 3 days port & customs dwell
+  },
+  sea_fcl40: {
+    id: 'sea_fcl40',
+    mode: 'sea',
+    modeLabel: 'Sea Freight',
+    name: 'Ocean 40ft High-Cube FCL (28,000 pcs)',
+    shortName: '40ft HC Sea',
+    capacity: 28000,
+    perKm: 36,
+    fixedDispatch: 78000,
+    speedMultiplier: 1.0,
+    cruiseKmh: 35, // ~18.9 knots
+    terminalDwellHrs: 72
   }
 };
 
-function getCandidateVehicles(allowedCode) {
-  if (!allowedCode || allowedCode === 'ALL') {
-    return Object.values(VEHICLES);
+function getCandidateVehicles(allowedCode, options = { roadOnly: false }) {
+  const all = Object.values(VEHICLES);
+  const roadList = all.filter(v => v.mode === 'road');
+  const airList = all.filter(v => v.mode === 'air');
+  const seaList = all.filter(v => v.mode === 'sea');
+
+  if (options.roadOnly) {
+    if (!allowedCode || allowedCode === 'ALL' || allowedCode === 'AUTO_ALL') {
+      return roadList;
+    }
+    return VEHICLES[allowedCode]?.mode === 'road' ? [VEHICLES[allowedCode]] : roadList;
   }
-  return VEHICLES[allowedCode] ? [VEHICLES[allowedCode]] : Object.values(VEHICLES);
+
+  if (!allowedCode || allowedCode === 'AUTO_ALL') return all;
+  if (allowedCode === 'ALL' || allowedCode === 'ROAD_ALL') return roadList;
+  if (allowedCode === 'AIR_ALL') return airList;
+  if (allowedCode === 'SEA_ALL') return seaList;
+  return VEHICLES[allowedCode] ? [VEHICLES[allowedCode]] : all;
 }
 
 function computeLegFreight({ distanceKm, monthlyDemand, batchSize, vehicle }) {
@@ -1365,8 +1585,8 @@ function computeLegFreight({ distanceKm, monthlyDemand, batchSize, vehicle }) {
 }
 
 // ==========================================
-const STORAGE_KEY = 'warehouseiq_studio_v2';
-const LEGACY_KEYS = ['warehouseiq_v1', 'warehouse_iq_state'];
+const STORAGE_KEY = 'warehouseiq_studio_v4';
+const LEGACY_KEYS = ['warehouseiq_studio_v3', 'warehouseiq_studio_v2', 'warehouseiq_v1', 'warehouse_iq_state'];
 
 const DEFAULT_WEIGHTS = {
   totalAnnualCost: 35,
@@ -1399,7 +1619,7 @@ function safeLoad() {
 function safeSave(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      version: 2,
+      version: 4,
       ...state
     }));
     return true;
@@ -1440,6 +1660,8 @@ function migrateState(data) {
     name: String(p.name || 'Unnamed Item'),
     code: String(p.code || `ITEM-${idx + 1}`),
     monthlyDemand: Math.max(1, Math.round(Number(p.monthlyDemand) || 1000)),
+    demandCv: Math.min(1.5, Math.max(0, Number(p.demandCv ?? 0.25))),
+    serviceLevelZ: Number(p.serviceLevelZ ?? 1.65),
     orderQty: Math.max(1, Math.round(Number(p.orderQty) || 500)),
     holdingPct: Math.max(0, Number(p.holdingPct) || 18),
     safetyDays: Math.max(0, Math.round(Number(p.safetyDays) || 7)),
@@ -1459,7 +1681,7 @@ function migrateState(data) {
       unitPrice: Math.max(0, Number(s.unitPrice) || 100),
       reliability: Math.min(10, Math.max(1, Number(s.reliability) || 8)),
       trafficPct: Math.max(0, Number(s.trafficPct) || 15),
-      allowedVehicles: s.allowedVehicles || 'ALL'
+      allowedVehicles: s.allowedVehicles || 'AUTO_ALL'
     };
   }) : [];
 
@@ -1482,12 +1704,13 @@ function migrateState(data) {
   }) : [];
 
   return {
+    currency: data.currency || 'INR',
     hub,
     products,
     suppliers,
     warehouses,
     fleet: {
-      outboundVehicle: data.fleet?.outboundVehicle || 'lcv',
+      outboundVehicle: data.fleet?.outboundVehicle || 'ALL',
       outboundTrafficPct: Math.max(0, Number(data.fleet?.outboundTrafficPct ?? 15)),
       dockDwell: Math.max(0, Number(data.fleet?.dockDwell ?? 75)),
       hubDirectDwell: Math.max(0, Number(data.fleet?.hubDirectDwell ?? 40)),
@@ -1501,9 +1724,35 @@ function migrateState(data) {
 // ==========================================
 const NOMINATIM_URL = 'https://nominatim.openstreetmap.org/search';
 const OSRM_URL = 'https://router.project-osrm.org/route/v1/driving';
+const ROUTE_CACHE_KEY = 'wiq_osrm_route_cache_v2';
 
 let lastNominatimTime = 0;
-const routeCache = new Map();
+const routeCache = loadPersistentRouteCache();
+
+function loadPersistentRouteCache() {
+  const map = new Map();
+  try {
+    const raw = localStorage.getItem(ROUTE_CACHE_KEY);
+    if (raw) {
+      const entries = JSON.parse(raw);
+      if (Array.isArray(entries)) {
+        entries.slice(-250).forEach(([k, v]) => map.set(k, v));
+      }
+    }
+  } catch (err) {
+    console.warn('Route cache load skipped:', err);
+  }
+  return map;
+}
+
+function savePersistentRouteCache() {
+  try {
+    const entries = Array.from(routeCache.entries()).slice(-250);
+    localStorage.setItem(ROUTE_CACHE_KEY, JSON.stringify(entries));
+  } catch (err) {
+    console.warn('Route cache save skipped:', err);
+  }
+}
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -1518,6 +1767,138 @@ function haversineKm(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/**
+ * Generates intermediate geodesic great-circle waypoints so Air & Sea arcs
+ * render smoothly across continents and oceans on Leaflet maps.
+ */
+function buildGreatCircleArc(from, to, segments = 32) {
+  const toRad = d => (d * Math.PI) / 180;
+  const toDeg = r => (r * 180) / Math.PI;
+  const lat1 = toRad(from.lat);
+  const lon1 = toRad(from.lon);
+  const lat2 = toRad(to.lat);
+  const lon2 = toRad(to.lon);
+
+  const d = 2 * Math.asin(Math.sqrt(
+    Math.sin((lat2 - lat1) / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2
+  ));
+
+  if (d < 1e-6) return [[from.lat, from.lon], [to.lat, to.lon]];
+
+  const pts = [];
+  for (let i = 0; i <= segments; i++) {
+    const f = i / segments;
+    const A = Math.sin((1 - f) * d) / Math.sin(d);
+    const B = Math.sin(f * d) / Math.sin(d);
+    const x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+    const y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+    const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+    const lat = toDeg(Math.atan2(z, Math.sqrt(x * x + y * y)));
+    const lon = toDeg(Math.atan2(y, x));
+    pts.push([Number(lat.toFixed(5)), Number(lon.toFixed(5))]);
+  }
+  return pts;
+}
+
+/**
+ * Computes multi-modal leg distances & geometries:
+ * - Road: OSRM driving route (or null if transoceanic / no road connection exists)
+ * - Air: Great-circle geodesic distance * 1.05 routing factor + airport drayage
+ * - Sea: Great-circle maritime distance * 1.24 maritime lane circuity + port drayage
+ */
+async function fetchMultiModalLeg(from, to, signal) {
+  const straightKm = haversineKm(from.lat, from.lon, to.lat, to.lon);
+  const arcGeometry = buildGreatCircleArc(from, to, 36);
+
+  const airDistanceKm = straightKm < 0.05 ? 0 : straightKm * 1.05 + 35;
+  const seaDistanceKm = straightKm < 0.05 ? 0 : straightKm * 1.24 + 45;
+
+  const airLeg = {
+    distanceKm: airDistanceKm,
+    isEstimated: false,
+    geometry: arcGeometry
+  };
+
+  const seaLeg = {
+    distanceKm: seaDistanceKm,
+    isEstimated: false,
+    geometry: arcGeometry
+  };
+
+  if (straightKm < 0.05) {
+    return {
+      road: {
+        available: true,
+        distanceKm: 0,
+        carDurationHrs: 0,
+        isEstimated: false,
+        geometry: [[from.lat, from.lon], [to.lat, to.lon]]
+      },
+      air: airLeg,
+      sea: seaLeg
+    };
+  }
+
+  const key = `${from.lat.toFixed(5)},${from.lon.toFixed(5)}->${to.lat.toFixed(5)},${to.lon.toFixed(5)}`;
+  if (routeCache.has(key)) {
+    const cached = routeCache.get(key);
+    return { road: cached, air: airLeg, sea: seaLeg };
+  }
+
+  // Skip OSRM for extreme intercontinental distances (> 5,500 km) where direct road is impossible
+  if (straightKm > 5500) {
+    const noRoad = {
+      available: false,
+      distanceKm: straightKm * 1.3,
+      carDurationHrs: (straightKm * 1.3) / 55,
+      isEstimated: true,
+      geometry: [[from.lat, from.lon], [to.lat, to.lon]]
+    };
+    routeCache.set(key, noRoad);
+    savePersistentRouteCache();
+    return { road: noRoad, air: airLeg, sea: seaLeg };
+  }
+
+  try {
+    const url = `${OSRM_URL}/${from.lon},${from.lat};${to.lon},${to.lat}?overview=full&geometries=geojson`;
+    const res = await fetch(url, { signal });
+    if (!res.ok) throw new Error(`OSRM HTTP ${res.status}`);
+    const data = await res.json();
+    const route = data.routes && data.routes[0];
+    if (!route) throw new Error('No road route returned');
+
+    const coords = (route.geometry?.coordinates || []).map(([lon, lat]) => [lat, lon]);
+    const roadRes = {
+      available: true,
+      distanceKm: route.distance / 1000,
+      carDurationHrs: route.duration / 3600,
+      isEstimated: false,
+      geometry: coords.length >= 2 ? coords : [[from.lat, from.lon], [to.lat, to.lon]]
+    };
+    routeCache.set(key, roadRes);
+    savePersistentRouteCache();
+    return { road: roadRes, air: airLeg, sea: seaLeg };
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    // If OSRM returns NoRoute (e.g. across an ocean/island), mark road as unavailable unless within regional landmass
+    const isOceanGap = straightKm > 1800;
+    const estKm = straightKm * 1.28;
+    const estHrs = estKm / 48;
+    const fallback = {
+      available: !isOceanGap,
+      distanceKm: estKm,
+      carDurationHrs: estHrs,
+      isEstimated: true,
+      geometry: [[from.lat, from.lon], [to.lat, to.lon]]
+    };
+    if (!isOceanGap) {
+      routeCache.set(key, fallback);
+    }
+    return { road: fallback, air: airLeg, sea: seaLeg };
+  }
 }
 
 async function geocodeAddress(query, countryCode = 'in', signal) {
@@ -1554,54 +1935,6 @@ async function geocodeAddress(query, countryCode = 'in', signal) {
   })).filter(x => Number.isFinite(x.lat) && Number.isFinite(x.lon));
 }
 
-async function fetchRoadLeg(from, to, signal) {
-  const straightKm = haversineKm(from.lat, from.lon, to.lat, to.lon);
-  if (straightKm < 0.05) {
-    return {
-      distanceKm: 0,
-      carDurationHrs: 0,
-      isEstimated: false,
-      geometry: [[from.lat, from.lon], [to.lat, to.lon]]
-    };
-  }
-
-  const key = `${from.lat.toFixed(5)},${from.lon.toFixed(5)}->${to.lat.toFixed(5)},${to.lon.toFixed(5)}`;
-  if (routeCache.has(key)) {
-    return routeCache.get(key);
-  }
-
-  try {
-    const url = `${OSRM_URL}/${from.lon},${from.lat};${to.lon},${to.lat}?overview=full&geometries=geojson`;
-    const res = await fetch(url, { signal });
-    if (!res.ok) throw new Error(`OSRM HTTP ${res.status}`);
-    const data = await res.json();
-    const route = data.routes && data.routes[0];
-    if (!route) throw new Error('No route returned');
-
-    const coords = (route.geometry?.coordinates || []).map(([lon, lat]) => [lat, lon]);
-    const result = {
-      distanceKm: route.distance / 1000,
-      carDurationHrs: route.duration / 3600,
-      isEstimated: false,
-      geometry: coords.length >= 2 ? coords : [[from.lat, from.lon], [to.lat, to.lon]]
-    };
-    routeCache.set(key, result);
-    return result;
-  } catch (err) {
-    if (err.name === 'AbortError') throw err;
-    const estKm = straightKm * 1.28;
-    const estHrs = estKm / 48;
-    const fallback = {
-      distanceKm: estKm,
-      carDurationHrs: estHrs,
-      isEstimated: true,
-      geometry: [[from.lat, from.lon], [to.lat, to.lon]]
-    };
-    routeCache.set(key, fallback);
-    return fallback;
-  }
-}
-
 async function mapWithConcurrency(items, limit, workerFn) {
   const results = new Array(items.length);
   let idx = 0;
@@ -1620,13 +1953,17 @@ async function mapWithConcurrency(items, limit, workerFn) {
 
 // ==========================================
 
+/**
+ * Evaluates a single (Product, Supplier, Warehouse/Storage) corridor across
+ * Road, Air Freight, and Ocean Sea Freight inbound modes + Road outbound shuttle.
+ */
 function evaluateCorridor({
   product,
   supplier,
   warehouse,
   hub,
-  inboundLeg,
-  outboundLeg,
+  inboundMultiLeg,
+  outboundMultiLeg,
   fleet
 }) {
   const annualDemand = product.monthlyDemand * 12;
@@ -1637,59 +1974,105 @@ function evaluateCorridor({
   const effectiveUnitPrice = supplier.unitPrice * (1 - discountRate);
   const annualProcurementCost = annualDemand * effectiveUnitPrice;
 
+  // Stochastic Safety Stock: combines base policy buffer days + z * sigma_LTD
   const reductionRate = (Number(warehouse.leadTimeReductionPct) || 0) / 100;
   const effectiveSafetyDays = product.safetyDays * (1 - reductionRate);
-  const safetyStockUnits = dailyDemand * effectiveSafetyDays;
+  const demandCv = Math.max(0, Number(product.demandCv ?? 0.25));
+  const zScore = Math.max(0, Number(product.serviceLevelZ ?? 1.65));
+  const dailySigma = dailyDemand * demandCv;
+
+  const baseSafetyUnits = dailyDemand * effectiveSafetyDays;
+  const stochasticBufferUnits = zScore * dailySigma * Math.sqrt(Math.max(1, effectiveSafetyDays));
+  const safetyStockUnits = Math.max(baseSafetyUnits, stochasticBufferUnits);
 
   const avgInventoryUnits = product.orderQty / 2 + safetyStockUnits;
   const annualHoldingCost = avgInventoryUnits * effectiveUnitPrice * (product.holdingPct / 100);
 
   const requiredSqft = (avgInventoryUnits / 1000) * product.sqftPer1000;
-  const capacityExceeded = requiredSqft > warehouse.areaSqft;
-
+  const singleItemExceedsArea = requiredSqft > warehouse.areaSqft;
   const annualRentCost = requiredSqft * warehouse.monthlyRentPerSqft * 12;
-
-  const outboundVeh = VEHICLES[fleet.outboundVehicle] || VEHICLES.lcv;
-  const outboundDistKm = isFactory ? 0 : outboundLeg.distanceKm;
-  const outboundFreightInfo = isFactory
-    ? { tripsPerMonth: 0, tripsPerYear: 0, effectiveBatch: product.orderQty, costPerTrip: 0, annualFreight: 0 }
-    : computeLegFreight({
-        distanceKm: outboundDistKm,
-        monthlyDemand: product.monthlyDemand,
-        batchSize: product.orderQty,
-        vehicle: outboundVeh
-      });
 
   const speedRatio = Math.max(0.3, Number(fleet.truckSpeedFactor) || 0.78);
   const inboundTrafficMult = 1 + (supplier.trafficPct || 0) / 100;
   const outboundTrafficMult = 1 + (fleet.outboundTrafficPct || 0) / 100;
   const dockHours = (isFactory ? fleet.hubDirectDwell : fleet.dockDwell) / 60;
 
-  const outboundDriveHrs = isFactory
-    ? 0
-    : (outboundLeg.carDurationHrs / (speedRatio * outboundVeh.speedMultiplier)) * outboundTrafficMult;
+  // Optimize outbound road shuttle vehicle (W -> H)
+  const outboundRoad = outboundMultiLeg?.road || { available: true, distanceKm: 0, carDurationHrs: 0, isEstimated: false, geometry: [] };
+  let bestOutbound = {
+    vehicle: null,
+    freightInfo: { tripsPerMonth: 0, tripsPerYear: 0, effectiveBatch: product.orderQty, costPerTrip: 0, annualFreight: 0 },
+    driveHrs: 0
+  };
 
-  const candidates = getCandidateVehicles(supplier.allowedVehicles);
+  if (!isFactory) {
+    const outCandidates = getCandidateVehicles(fleet.outboundVehicle || 'ALL', { roadOnly: true });
+    let lowestOutCost = Infinity;
+    for (const oVeh of outCandidates) {
+      const fInfo = computeLegFreight({
+        distanceKm: outboundRoad.distanceKm,
+        monthlyDemand: product.monthlyDemand,
+        batchSize: product.orderQty,
+        vehicle: oVeh
+      });
+      if (fInfo.annualFreight < lowestOutCost) {
+        lowestOutCost = fInfo.annualFreight;
+        bestOutbound = {
+          vehicle: oVeh,
+          freightInfo: fInfo,
+          driveHrs: (outboundRoad.carDurationHrs / (speedRatio * oVeh.speedMultiplier)) * outboundTrafficMult
+        };
+      }
+    }
+  }
+
+  // Evaluate candidate inbound vehicles across Road, Air, and Sea modes
+  let inCandidates = getCandidateVehicles(supplier.allowedVehicles, { roadOnly: false });
+  const roadAvailable = inboundMultiLeg?.road?.available !== false;
+
+  // If no overland road exists (e.g., transoceanic) and user picked AUTO_ALL, filter out road trucks
+  if (!roadAvailable && (!supplier.allowedVehicles || supplier.allowedVehicles === 'AUTO_ALL')) {
+    const nonRoad = inCandidates.filter(v => v.mode !== 'road');
+    if (nonRoad.length) inCandidates = nonRoad;
+  }
+
   let bestOption = null;
 
-  for (const veh of candidates) {
+  for (const veh of inCandidates) {
+    let legData;
+    let inboundDriveHrs;
+
+    if (veh.mode === 'air') {
+      legData = inboundMultiLeg.air;
+      inboundDriveHrs = (legData.distanceKm / veh.cruiseKmh) + veh.terminalDwellHrs;
+    } else if (veh.mode === 'sea') {
+      legData = inboundMultiLeg.sea;
+      inboundDriveHrs = (legData.distanceKm / veh.cruiseKmh) + veh.terminalDwellHrs;
+    } else {
+      legData = inboundMultiLeg.road;
+      inboundDriveHrs =
+        (legData.carDurationHrs / (speedRatio * veh.speedMultiplier)) * inboundTrafficMult;
+    }
+
     const inboundFreightInfo = computeLegFreight({
-      distanceKm: inboundLeg.distanceKm,
+      distanceKm: legData.distanceKm,
       monthlyDemand: product.monthlyDemand,
       batchSize: product.orderQty,
       vehicle: veh
     });
 
-    const inboundDriveHrs =
-      (inboundLeg.carDurationHrs / (speedRatio * veh.speedMultiplier)) * inboundTrafficMult;
+    const totalTransitHrs = inboundDriveHrs + bestOutbound.driveHrs + dockHours;
+    const totalFreightAnnual = inboundFreightInfo.annualFreight + bestOutbound.freightInfo.annualFreight;
 
-    const totalTransitHrs = inboundDriveHrs + outboundDriveHrs + dockHours;
-    const totalFreightAnnual = inboundFreightInfo.annualFreight + outboundFreightInfo.annualFreight;
-
-    const unreliabilityFactor = Math.max(0.1, (10 - supplier.reliability) / 10);
-    const delayExposureHrs = Math.max(0, totalTransitHrs - 4);
+    // Stochastic stock-out risk during transit lead-time
+    const unreliabilityProb = Math.max(0.02, (10 - supplier.reliability) / 12);
+    const transitDays = totalTransitHrs / 24;
+    const leadTimeDemandSigma = dailySigma * Math.sqrt(Math.max(0.25, transitDays));
+    const expectedAnnualShortageUnits =
+      unreliabilityProb * leadTimeDemandSigma * Math.max(0.5, 2.2 - zScore * 0.5) * 12;
+    const delayMultiplier = Math.max(1, totalTransitHrs / 12);
     const annualStockoutRiskCost =
-      delayExposureHrs * unreliabilityFactor * product.stockoutPenalty * (product.monthlyDemand * 0.05) * 12;
+      expectedAnnualShortageUnits * product.stockoutPenalty * delayMultiplier;
 
     const totalAnnualCost =
       annualProcurementCost +
@@ -1698,14 +2081,24 @@ function evaluateCorridor({
       annualRentCost +
       annualStockoutRiskCost;
 
-    if (!bestOption || totalAnnualCost < bestOption.totalAnnualCost) {
+    // Penalize road if explicitly forced across an ocean where road is unavailable
+    const infeasiblePenalty = (veh.mode === 'road' && !roadAvailable) ? 1e12 : 0;
+
+    if (!bestOption || (totalAnnualCost + infeasiblePenalty) < (bestOption.totalAnnualCost + bestOption._infeasiblePenalty)) {
       bestOption = {
+        _infeasiblePenalty: infeasiblePenalty,
+        transportMode: veh.mode,
+        transportModeLabel: veh.modeLabel,
         inboundVehicle: veh,
-        outboundVehicle: isFactory ? null : outboundVeh,
+        outboundVehicle: bestOutbound.vehicle,
         inboundFreightInfo,
-        outboundFreightInfo,
+        outboundFreightInfo: bestOutbound.freightInfo,
+        inboundDistKm: legData.distanceKm,
+        inboundGeometry: legData.geometry,
+        inboundIsEstimated: Boolean(legData.isEstimated),
+        roadUnavailableWarning: veh.mode === 'road' && !roadAvailable,
         inboundDriveHrs,
-        outboundDriveHrs,
+        outboundDriveHrs: bestOutbound.driveHrs,
         dockHours,
         totalTransitHrs,
         annualProcurementCost,
@@ -1718,6 +2111,8 @@ function evaluateCorridor({
     }
   }
 
+  const outboundDistKm = isFactory ? 0 : outboundRoad.distanceKm;
+
   return {
     id: `${product.id}__${supplier.id}__${warehouse.id}`,
     product,
@@ -1725,15 +2120,17 @@ function evaluateCorridor({
     warehouse,
     hub,
     isFactory,
-    inboundDistKm: inboundLeg.distanceKm,
     outboundDistKm,
-    totalDistKm: inboundLeg.distanceKm + outboundDistKm,
-    isEstimated: Boolean(inboundLeg.isEstimated || (!isFactory && outboundLeg.isEstimated)),
-    inboundGeometry: inboundLeg.geometry,
-    outboundGeometry: isFactory ? [] : outboundLeg.geometry,
+    totalDistKm: bestOption.inboundDistKm + outboundDistKm,
+    isEstimated: Boolean(bestOption.inboundIsEstimated || (!isFactory && outboundRoad.isEstimated)),
+    outboundGeometry: isFactory ? [] : outboundRoad.geometry,
     effectiveUnitPrice,
+    safetyStockUnits,
     requiredSqft,
-    capacityExceeded,
+    singleItemExceedsArea,
+    capacityExceeded: singleItemExceedsArea,
+    sharedWarehouseSqft: requiredSqft,
+    sharedCapacityExceeded: singleItemExceedsArea,
     horizonTotalCost: bestOption.totalAnnualCost * fleet.planningYears,
     reliability: supplier.reliability,
     infraScore: warehouse.infraScore,
@@ -1742,7 +2139,7 @@ function evaluateCorridor({
   };
 }
 
-function rankCorridors(corridors, weights) {
+function rankCorridors(corridors, weights, warehouses = []) {
   if (!corridors.length) return [];
 
   const withPareto = corridors.map((c, idx) => {
@@ -1823,12 +2220,78 @@ function rankCorridors(corridors, weights) {
       (x.cLab - idealWorst.lab) ** 2
     );
     const rawScore = dBest + dWorst === 0 ? 1 : dWorst / (dBest + dWorst);
-    const topsisScore = c.capacityExceeded ? rawScore * 0.5 : rawScore;
+    const penaltyFactor = (c.singleItemExceedsArea ? 0.45 : 1) * (c.roadUnavailableWarning ? 0.2 : 1);
+    const topsisScore = rawScore * penaltyFactor;
     return { ...c, topsisScore };
   });
 
   scored.sort((a, b) => b.topsisScore - a.topsisScore);
-  return scored;
+
+  const portfolioByProduct = new Map();
+  for (const r of scored) {
+    if (!portfolioByProduct.has(r.product.id)) {
+      portfolioByProduct.set(r.product.id, r);
+    }
+  }
+
+  const whUsage = new Map();
+  for (const wh of warehouses) {
+    whUsage.set(wh.id, { warehouse: wh, usedSqft: 0, items: [] });
+  }
+  portfolioByProduct.forEach(r => {
+    if (!whUsage.has(r.warehouse.id)) {
+      whUsage.set(r.warehouse.id, { warehouse: r.warehouse, usedSqft: 0, items: [] });
+    }
+    const entry = whUsage.get(r.warehouse.id);
+    entry.usedSqft += r.requiredSqft;
+    entry.items.push(r.product.code);
+  });
+
+  return scored.map(r => {
+    const usage = whUsage.get(r.warehouse.id);
+    const sharedUsed = usage ? usage.usedSqft : r.requiredSqft;
+    const sharedExceeded = sharedUsed > r.warehouse.areaSqft;
+    return {
+      ...r,
+      sharedWarehouseSqft: sharedUsed,
+      sharedCapacityExceeded: sharedExceeded,
+      capacityExceeded: r.singleItemExceedsArea || sharedExceeded
+    };
+  });
+}
+
+function buildPortfolioSummary(rankedCorridors, warehouses = []) {
+  const selected = [];
+  const seenProd = new Set();
+  for (const r of rankedCorridors) {
+    if (!seenProd.has(r.product.id)) {
+      seenProd.add(r.product.id);
+      selected.push(r);
+    }
+  }
+
+  const warehouseLoad = warehouses.map(wh => {
+    const assigned = selected.filter(r => r.warehouse.id === wh.id);
+    const usedSqft = assigned.reduce((acc, r) => acc + r.requiredSqft, 0);
+    return {
+      warehouse: wh,
+      usedSqft,
+      availableSqft: wh.areaSqft,
+      utilizationPct: wh.areaSqft > 0 ? (usedSqft / wh.areaSqft) * 100 : (usedSqft > 0 ? 999 : 0),
+      exceeded: usedSqft > wh.areaSqft,
+      assignedCodes: assigned.map(r => r.product.code)
+    };
+  });
+
+  return {
+    selectedCorridors: selected,
+    totalPortfolioAnnualCost: selected.reduce((acc, r) => acc + r.totalAnnualCost, 0),
+    avgPortfolioTransitHrs: selected.length
+      ? selected.reduce((acc, r) => acc + r.totalTransitHrs, 0) / selected.length
+      : 0,
+    warehouseLoad,
+    anyCapacityExceeded: warehouseLoad.some(w => w.exceeded)
+  };
 }
 
 // ==========================================
@@ -1844,6 +2307,7 @@ const WEIGHT_META = [
 ];
 
 let state = safeLoad() || {
+  currency: 'INR',
   hub: {
     name: 'Guindy Industrial Estate, Chennai',
     lat: 13.0067,
@@ -1853,7 +2317,7 @@ let state = safeLoad() || {
   suppliers: [],
   warehouses: [],
   fleet: {
-    outboundVehicle: 'lcv',
+    outboundVehicle: 'ALL',
     outboundTrafficPct: 15,
     dockDwell: 75,
     hubDirectDwell: 40,
@@ -1864,8 +2328,8 @@ let state = safeLoad() || {
 };
 
 let pinMode = 'supplier';
-let draftSupCoord = { lat: 12.7409, lon: 77.8253, label: 'Hosur, Tamil Nadu' };
-let draftWhCoord = { lat: 12.9675, lon: 79.9419, label: 'Sriperumbudur, Tamil Nadu' };
+let draftSupCoord = { lat: 12.7409, lon: 77.8253, label: 'Hosur, Tamil Nadu', hasDraft: false };
+let draftWhCoord = { lat: 12.9675, lon: 79.9419, label: 'Sriperumbudur, Tamil Nadu', hasDraft: false };
 
 let editingProdId = null;
 let editingSupId = null;
@@ -1888,11 +2352,19 @@ function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
-function fmtINR(val) {
-  const n = Number(val) || 0;
-  if (n >= 1e7) return `₹${(n / 1e7).toFixed(2)} Cr`;
-  if (n >= 1e5) return `₹${(n / 1e5).toFixed(2)} L`;
-  return `₹${Math.round(n).toLocaleString('en-IN')}`;
+function fmtMoney(val) {
+  return formatMoney(val, state.currency || 'INR');
+}
+
+function fmtEta(hrs) {
+  if (hrs >= 48) {
+    return `${hrs.toFixed(0)}h (${(hrs / 24).toFixed(1)}d)`;
+  }
+  return `${hrs.toFixed(1)}h`;
+}
+
+function curSym() {
+  return (CURRENCIES[state.currency] || CURRENCIES.INR).symbol;
 }
 
 function setStatus(msg) {
@@ -1956,6 +2428,7 @@ function persist() {
 }
 
 function syncFleetFromDom() {
+  state.currency = document.getElementById('currencySelect').value || 'INR';
   state.fleet.outboundVehicle = document.getElementById('outboundVehicle').value;
   state.fleet.outboundTrafficPct = Math.max(0, Number(document.getElementById('outboundTrafficPct').value) || 0);
   state.fleet.dockDwell = Math.max(0, Number(document.getElementById('dockDwell').value) || 0);
@@ -1965,6 +2438,8 @@ function syncFleetFromDom() {
 }
 
 function applyFleetToDom() {
+  document.getElementById('currencySelect').value = state.currency || 'INR';
+  document.getElementById('kpiCurrencyBadge').textContent = curSym();
   document.getElementById('outboundVehicle').value = state.fleet.outboundVehicle;
   document.getElementById('outboundTrafficPct').value = state.fleet.outboundTrafficPct;
   document.getElementById('dockDwell').value = state.fleet.dockDwell;
@@ -1979,9 +2454,8 @@ function initMap() {
     return;
   }
 
-  map = L.map('map').setView([state.hub.lat, state.hub.lon], 8);
+  map = L.map('map').setView([state.hub.lat, state.hub.lon], 5);
 
-  // Keyless public Esri World Street Map (works on file://, localhost, and GitHub Pages with zero Referer blocks or API keys)
   const streetTiles = L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
     {
@@ -2036,19 +2510,19 @@ function initMap() {
     const coordLabel = `Map Pin (${lat}, ${lon})`;
 
     if (repinTarget?.type === 'supplier') {
-      draftSupCoord = { lat, lon, label: coordLabel };
+      draftSupCoord = { lat, lon, label: coordLabel, hasDraft: true };
       document.getElementById('supResolvedHint').textContent = `Re-pinned: ${coordLabel}`;
       repinTarget = null;
-      setStatus('Seller coordinates updated on map. Click Save This Seller to apply.');
+      setStatus('Seller coordinates updated on map. Click Update Seller to apply.');
       renderMarkers();
       return;
     }
 
     if (repinTarget?.type === 'warehouse') {
-      draftWhCoord = { lat, lon, label: coordLabel };
+      draftWhCoord = { lat, lon, label: coordLabel, hasDraft: true };
       document.getElementById('whResolvedHint').textContent = `Re-pinned: ${coordLabel}`;
       repinTarget = null;
-      setStatus('Storage coordinates updated on map. Click Save Storage Location to apply.');
+      setStatus('Storage coordinates updated on map. Click Update Storage to apply.');
       renderMarkers();
       return;
     }
@@ -2063,14 +2537,14 @@ function initMap() {
       setStatus(`Factory hub moved to ${coordLabel}`);
     } else if (pinMode === 'warehouse') {
       switchTab('tabWarehouses');
-      draftWhCoord = { lat, lon, label: coordLabel };
+      draftWhCoord = { lat, lon, label: coordLabel, hasDraft: true };
       document.getElementById('whAddress').value = coordLabel;
       document.getElementById('whResolvedHint').textContent = `Pinned: ${coordLabel}`;
       setStatus(`Warehouse pin ready at ${coordLabel}. Fill details & click Save Storage Location.`);
       renderMarkers();
     } else {
       switchTab('tabSuppliers');
-      draftSupCoord = { lat, lon, label: coordLabel };
+      draftSupCoord = { lat, lon, label: coordLabel, hasDraft: true };
       document.getElementById('supAddress').value = coordLabel;
       document.getElementById('supResolvedHint').textContent = `Pinned: ${coordLabel}`;
       setStatus(`Seller pin ready at ${coordLabel}. Fill details & click Save This Seller.`);
@@ -2079,12 +2553,14 @@ function initMap() {
   });
 }
 
-function makePinIcon(bg, label) {
+function makePinIcon(bg, label, isDraft = false) {
+  const borderStyle = isDraft ? '2.5px dashed #0f172a' : '2.5px solid #fff';
+  const animClass = isDraft ? ' wiq-draft-pin' : '';
   return L.divIcon({
     className: 'custom-wiq-pin',
-    html: `<div style="background:${bg};color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)">${esc(label)}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14]
+    html: `<div class="${animClass}" style="background:${bg};color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:${borderStyle};box-shadow:0 3px 10px rgba(0,0,0,.4)">${esc(label)}</div>`,
+    iconSize: [30, 30],
+    iconAnchor: [15, 15]
   });
 }
 
@@ -2105,7 +2581,7 @@ function renderMarkers() {
       icon: makePinIcon('#d97706', `S${idx + 1}`),
       title: `Seller: ${s.name}`
     })
-      .bindPopup(`<strong>${esc(s.name)}</strong><br>Item: ${esc(prod?.name || 'N/A')}<br>Price: ₹${s.unitPrice}/pc`)
+      .bindPopup(`<strong>${esc(s.name)}</strong><br>Item: ${esc(prod?.name || 'N/A')}<br>Price: ${fmtMoney(s.unitPrice)}/pc`)
       .addTo(markerLayer);
   });
 
@@ -2114,9 +2590,29 @@ function renderMarkers() {
       icon: makePinIcon(w.isFactory ? '#7c3aed' : '#2563eb', w.isFactory ? 'F' : `W${idx + 1}`),
       title: `Storage: ${w.name}`
     })
-      .bindPopup(`<strong>${esc(w.name)}</strong><br>${w.isFactory ? 'Factory On-Site Storage' : 'External Warehouse'}<br>Rent: ₹${w.monthlyRentPerSqft}/sq.ft./mo`)
+      .bindPopup(`<strong>${esc(w.name)}</strong><br>${w.isFactory ? 'Factory On-Site Storage' : 'External Warehouse'}<br>Rent: ${fmtMoney(w.monthlyRentPerSqft)}/sq.ft./mo`)
       .addTo(markerLayer);
   });
+
+  if (draftSupCoord && draftSupCoord.hasDraft) {
+    const marker = L.marker([draftSupCoord.lat, draftSupCoord.lon], {
+      icon: makePinIcon('#f59e0b', 'S?'),
+      title: `Seller Location Preview: ${draftSupCoord.label}`
+    })
+      .bindPopup(`<strong>Seller Location Preview</strong><br>${esc(draftSupCoord.label)}<br><em>Click "+ Save This Seller" to confirm</em>`)
+      .addTo(markerLayer);
+    if (typeof marker.openPopup === 'function') marker.openPopup();
+  }
+
+  if (draftWhCoord && draftWhCoord.hasDraft) {
+    const marker = L.marker([draftWhCoord.lat, draftWhCoord.lon], {
+      icon: makePinIcon('#3b82f6', 'W?'),
+      title: `Storage Location Preview: ${draftWhCoord.label}`
+    })
+      .bindPopup(`<strong>Storage Location Preview</strong><br>${esc(draftWhCoord.label)}<br><em>Click "+ Save Storage Location" to confirm</em>`)
+      .addTo(markerLayer);
+    if (typeof marker.openPopup === 'function') marker.openPopup();
+  }
 }
 
 function drawWinningRoutes(results) {
@@ -2132,13 +2628,23 @@ function drawWinningRoutes(results) {
   const bounds = L.latLngBounds([[state.hub.lat, state.hub.lon]]);
   byProd.forEach(r => {
     if (r.inboundGeometry.length >= 2) {
+      let lineColor = '#059669'; // Road green
+      let dashPattern = r.isEstimated ? '7, 7' : null;
+      if (r.transportMode === 'air') {
+        lineColor = '#7c3aed'; // Air Freight purple arc
+        dashPattern = '8, 6';
+      } else if (r.transportMode === 'sea') {
+        lineColor = '#0284c7'; // Sea Freight ocean blue arc
+        dashPattern = '12, 6';
+      }
+
       L.polyline(r.inboundGeometry, {
-        color: '#059669',
+        color: lineColor,
         weight: 4,
-        opacity: 0.85,
-        dashArray: r.isEstimated ? '7, 7' : null
+        opacity: 0.88,
+        dashArray: dashPattern
       })
-        .bindPopup(`<strong>Inbound:</strong> ${esc(r.supplier.name)} &rarr; ${esc(r.warehouse.name)} (${r.inboundDistKm.toFixed(1)} km)`)
+        .bindPopup(`<strong>Inbound (${esc(r.transportModeLabel)}):</strong> ${esc(r.supplier.name)} &rarr; ${esc(r.warehouse.name)} (${r.inboundDistKm.toFixed(0)} km &bull; ${esc(r.inboundVehicle.shortName)})`)
         .addTo(routeLayer);
       r.inboundGeometry.forEach(pt => bounds.extend(pt));
     }
@@ -2150,7 +2656,7 @@ function drawWinningRoutes(results) {
         opacity: 0.85,
         dashArray: r.isEstimated ? '7, 7' : null
       })
-        .bindPopup(`<strong>Shuttle:</strong> ${esc(r.warehouse.name)} &rarr; Factory (${r.outboundDistKm.toFixed(1)} km)`)
+        .bindPopup(`<strong>Shuttle (Road):</strong> ${esc(r.warehouse.name)} &rarr; Factory (${r.outboundDistKm.toFixed(1)} km)`)
         .addTo(routeLayer);
       r.outboundGeometry.forEach(pt => bounds.extend(pt));
     }
@@ -2169,7 +2675,7 @@ async function runGeocodeSearch(query, onSelect) {
     if (!matches.length) {
       await showDialog({
         title: 'No Address Match Found',
-        message: `OpenStreetMap could not find "${query}". Try a broader city/industrial estate name or click directly on the map.`,
+        message: `OpenStreetMap could not find "${query}". Try switching Country Bias to "Global (No Bias)" for international cities, or click directly on the map.`,
         icon: '!',
         iconClass: 'warn'
       });
@@ -2242,6 +2748,8 @@ function saveProduct() {
     name,
     code,
     monthlyDemand: Math.max(1, Math.round(Number(document.getElementById('prodDemand').value) || 1000)),
+    demandCv: Math.min(1.5, Math.max(0, Number(document.getElementById('prodDemandCv').value) || 0.25)),
+    serviceLevelZ: Number(document.getElementById('prodServiceLevel').value) || 1.65,
     orderQty: Math.max(1, Math.round(Number(document.getElementById('prodOrderQty').value) || 500)),
     holdingPct: Math.max(0, Number(document.getElementById('prodHoldingPct').value) || 0),
     safetyDays: Math.max(0, Math.round(Number(document.getElementById('prodSafetyDays').value) || 0)),
@@ -2272,6 +2780,8 @@ function editProduct(id) {
   document.getElementById('prodName').value = p.name;
   document.getElementById('prodCode').value = p.code;
   document.getElementById('prodDemand').value = p.monthlyDemand;
+  document.getElementById('prodDemandCv').value = p.demandCv ?? 0.25;
+  document.getElementById('prodServiceLevel').value = String(p.serviceLevelZ ?? 1.65);
   document.getElementById('prodOrderQty').value = p.orderQty;
   document.getElementById('prodHoldingPct').value = p.holdingPct;
   document.getElementById('prodSafetyDays').value = p.safetyDays;
@@ -2298,7 +2808,7 @@ function deleteProduct(id) {
   renderMarkers();
 }
 
-function saveSupplier() {
+async function saveSupplier() {
   if (!state.products.length) {
     showDialog({ title: 'Add an Item First', message: 'Please save at least one item in "1. Items" before adding a seller.', icon: '!', iconClass: 'warn' });
     switchTab('tabProducts');
@@ -2307,12 +2817,30 @@ function saveSupplier() {
 
   const productId = document.getElementById('supProduct').value;
   const name = document.getElementById('supName').value.trim();
-  const address = document.getElementById('supAddress').value.trim() || draftSupCoord.label;
+  const typedAddress = document.getElementById('supAddress').value.trim();
 
   if (!name) {
     showDialog({ title: 'Seller Name Required', message: 'Please enter a Seller / Company Name.', icon: '!', iconClass: 'warn' });
     return;
   }
+
+  if (typedAddress && typedAddress !== draftSupCoord.label && !typedAddress.startsWith('Map Pin (')) {
+    const country = document.getElementById('countryBiasSelect').value;
+    setStatus(`Locating "${typedAddress}" before saving...`);
+    try {
+      const matches = await geocodeAddress(typedAddress, country);
+      if (matches.length > 0) {
+        draftSupCoord = { lat: matches[0].lat, lon: matches[0].lon, label: matches[0].displayName, hasDraft: false };
+        document.getElementById('supAddress').value = matches[0].displayName;
+        document.getElementById('supResolvedHint').textContent = `Pinned: ${matches[0].displayName}`;
+        if (map) map.setView([matches[0].lat, matches[0].lon], 6);
+      }
+    } catch (err) {
+      console.warn('Auto-geocode on save skipped:', err);
+    }
+  }
+
+  const address = document.getElementById('supAddress').value.trim() || draftSupCoord.label;
 
   const sup = {
     id: editingSupId || `sup_${Date.now()}`,
@@ -2327,6 +2855,8 @@ function saveSupplier() {
     allowedVehicles: document.getElementById('supAllowedVehicles').value
   };
 
+  draftSupCoord.hasDraft = false;
+
   if (editingSupId) {
     const idx = state.suppliers.findIndex(s => s.id === editingSupId);
     if (idx >= 0) state.suppliers[idx] = sup;
@@ -2340,14 +2870,14 @@ function saveSupplier() {
   invalidateResults();
   renderAllTables();
   renderMarkers();
-  setStatus(`Saved seller "${sup.name}".`);
+  setStatus(`Saved seller "${sup.name}" at (${sup.lat}, ${sup.lon}).`);
 }
 
 function editSupplier(id) {
   const s = state.suppliers.find(x => x.id === id);
   if (!s) return;
   editingSupId = id;
-  draftSupCoord = { lat: s.lat, lon: s.lon, label: s.address };
+  draftSupCoord = { lat: s.lat, lon: s.lon, label: s.address, hasDraft: false };
   document.getElementById('supProduct').value = s.productId;
   document.getElementById('supName').value = s.name;
   document.getElementById('supAddress').value = s.address;
@@ -2364,8 +2894,10 @@ function editSupplier(id) {
 function cancelEditSupplier() {
   editingSupId = null;
   repinTarget = null;
+  draftSupCoord.hasDraft = false;
   document.getElementById('supEditBanner').hidden = true;
   document.getElementById('addSupBtn').textContent = '+ Save This Seller';
+  renderMarkers();
 }
 
 function deleteSupplier(id) {
@@ -2377,17 +2909,35 @@ function deleteSupplier(id) {
   renderMarkers();
 }
 
-function saveWarehouse() {
+async function saveWarehouse() {
   const name = document.getElementById('whName').value.trim();
   const isFactory = document.getElementById('whIsFactory').value === 'factory';
-  const address = isFactory ? state.hub.name : (document.getElementById('whAddress').value.trim() || draftWhCoord.label);
-  const lat = isFactory ? state.hub.lat : draftWhCoord.lat;
-  const lon = isFactory ? state.hub.lon : draftWhCoord.lon;
 
   if (!name) {
     showDialog({ title: 'Storage Name Required', message: 'Please enter a Storage / Warehouse Name.', icon: '!', iconClass: 'warn' });
     return;
   }
+
+  const typedAddress = document.getElementById('whAddress').value.trim();
+  if (!isFactory && typedAddress && typedAddress !== draftWhCoord.label && !typedAddress.startsWith('Map Pin (')) {
+    const country = document.getElementById('countryBiasSelect').value;
+    setStatus(`Locating "${typedAddress}" before saving...`);
+    try {
+      const matches = await geocodeAddress(typedAddress, country);
+      if (matches.length > 0) {
+        draftWhCoord = { lat: matches[0].lat, lon: matches[0].lon, label: matches[0].displayName, hasDraft: false };
+        document.getElementById('whAddress').value = matches[0].displayName;
+        document.getElementById('whResolvedHint').textContent = `Pinned: ${matches[0].displayName}`;
+        if (map) map.setView([matches[0].lat, matches[0].lon], 10);
+      }
+    } catch (err) {
+      console.warn('Auto-geocode warehouse skipped:', err);
+    }
+  }
+
+  const address = isFactory ? state.hub.name : (document.getElementById('whAddress').value.trim() || draftWhCoord.label);
+  const lat = isFactory ? state.hub.lat : draftWhCoord.lat;
+  const lon = isFactory ? state.hub.lon : draftWhCoord.lon;
 
   const wh = {
     id: editingWhId || `wh_${Date.now()}`,
@@ -2403,6 +2953,8 @@ function saveWarehouse() {
     infraScore: Math.min(10, Math.max(1, Number(document.getElementById('whInfra').value) || 8)),
     labourScore: Math.min(10, Math.max(1, Number(document.getElementById('whLabour').value) || 8))
   };
+
+  draftWhCoord.hasDraft = false;
 
   if (editingWhId) {
     const idx = state.warehouses.findIndex(w => w.id === editingWhId);
@@ -2440,7 +2992,7 @@ function editWarehouse(id) {
   const w = state.warehouses.find(x => x.id === id);
   if (!w) return;
   editingWhId = id;
-  draftWhCoord = { lat: w.lat, lon: w.lon, label: w.address };
+  draftWhCoord = { lat: w.lat, lon: w.lon, label: w.address, hasDraft: false };
   document.getElementById('whName').value = w.name;
   document.getElementById('whIsFactory').value = w.isFactory ? 'factory' : 'external';
   document.getElementById('whAddress').value = w.address;
@@ -2459,8 +3011,10 @@ function editWarehouse(id) {
 function cancelEditWarehouse() {
   editingWhId = null;
   repinTarget = null;
+  draftWhCoord.hasDraft = false;
   document.getElementById('whEditBanner').hidden = true;
   document.getElementById('addWhBtn').textContent = '+ Save Storage Location';
+  renderMarkers();
 }
 
 function deleteWarehouse(id) {
@@ -2498,12 +3052,12 @@ function renderAllTables() {
     prodWrap.innerHTML = '<div class="empty-state">No items added yet.</div>';
   } else {
     prodWrap.innerHTML = `<table>
-      <thead><tr><th>Item</th><th class="num">Demand/Mo</th><th class="num">Batch</th><th class="num">Buffer</th><th class="num">Actions</th></tr></thead>
+      <thead><tr><th>Item</th><th class="num">Demand/Mo</th><th class="num">Batch</th><th class="num">Buffer / CV</th><th class="num">Actions</th></tr></thead>
       <tbody>${state.products.map(p => `<tr>
         <td><strong>${esc(p.name)}</strong><br><small style="color:var(--muted)">${esc(p.code)} &bull; ${p.holdingPct}% hold</small></td>
         <td class="num">${p.monthlyDemand.toLocaleString()}</td>
         <td class="num">${p.orderQty.toLocaleString()}</td>
-        <td class="num">${p.safetyDays}d</td>
+        <td class="num">${p.safetyDays}d / ${((p.demandCv ?? 0.25) * 100).toFixed(0)}%</td>
         <td><div class="action-cell">
           <button type="button" class="btn btn-secondary btn-sm" data-edit-prod="${esc(p.id)}">Edit</button>
           <button type="button" class="btn btn-danger btn-sm" data-del-prod="${esc(p.id)}">Del</button>
@@ -2512,18 +3066,25 @@ function renderAllTables() {
     </table>`;
   }
 
+  const modeBadgeLabel = (code) => {
+    if (!code || code === 'AUTO_ALL') return 'Road/Air/Sea';
+    if (code === 'AIR_ALL' || code.startsWith('air_')) return 'Air';
+    if (code === 'SEA_ALL' || code.startsWith('sea_')) return 'Sea';
+    return 'Road';
+  };
+
   const supWrap = document.getElementById('supTableWrap');
   if (!state.suppliers.length) {
     supWrap.innerHTML = '<div class="empty-state">No sellers added yet.</div>';
   } else {
     supWrap.innerHTML = `<table>
-      <thead><tr><th>Seller</th><th>Item</th><th class="num">Price</th><th class="num">Rel.</th><th class="num">Actions</th></tr></thead>
+      <thead><tr><th>Seller</th><th>Item &amp; Mode</th><th class="num">Price</th><th class="num">Rel.</th><th class="num">Actions</th></tr></thead>
       <tbody>${state.suppliers.map(s => {
         const prod = state.products.find(p => p.id === s.productId);
         return `<tr>
           <td><strong>${esc(s.name)}</strong><br><small style="color:var(--muted)">${esc(s.address)}</small></td>
-          <td><span class="pill pill-amber">${esc(prod?.code || 'N/A')}</span></td>
-          <td class="num">₹${s.unitPrice}</td>
+          <td><span class="pill pill-amber">${esc(prod?.code || 'N/A')}</span> <span class="pill pill-sky">${modeBadgeLabel(s.allowedVehicles)}</span></td>
+          <td class="num">${fmtMoney(s.unitPrice)}</td>
           <td class="num">${s.reliability}/10</td>
           <td><div class="action-cell">
             <button type="button" class="btn btn-secondary btn-sm" data-edit-sup="${esc(s.id)}">Edit</button>
@@ -2543,7 +3104,7 @@ function renderAllTables() {
       <tbody>${state.warehouses.map(w => `<tr>
         <td><strong>${esc(w.name)}</strong> ${w.isFactory ? '<span class="pill pill-violet">Factory</span>' : '<span class="pill pill-blue">Warehouse</span>'}<br><small style="color:var(--muted)">${esc(w.address)}</small></td>
         <td class="num">${w.areaSqft.toLocaleString()} sf</td>
-        <td class="num">₹${w.monthlyRentPerSqft}</td>
+        <td class="num">${fmtMoney(w.monthlyRentPerSqft)}</td>
         <td class="num">${w.bulkDiscountPct}%</td>
         <td><div class="action-cell">
           <button type="button" class="btn btn-secondary btn-sm" data-edit-wh="${esc(w.id)}">Edit</button>
@@ -2572,7 +3133,7 @@ function renderWeights() {
       document.getElementById(`wv_${m.key}`).textContent = `${val}%`;
       persist();
       if (lastResults.length) {
-        lastResults = rankCorridors(lastResults, state.weights);
+        lastResults = rankCorridors(lastResults, state.weights, state.warehouses);
         renderResults();
         drawWinningRoutes(lastResults);
       }
@@ -2584,7 +3145,7 @@ async function runAnalysis() {
   if (!state.products.length || !state.suppliers.length || !state.warehouses.length) {
     await showDialog({
       title: 'Missing Network Data',
-      message: 'Please ensure you have at least 1 Item, 1 Seller, and 1 Storage site (or click "Load Example Demo" in the top bar).',
+      message: 'Please ensure you have at least 1 Item, 1 Seller, and 1 Storage site (or click "Domestic Demo" / "Global Demo" in the top bar).',
       icon: '!',
       iconClass: 'warn'
     });
@@ -2599,8 +3160,8 @@ async function runAnalysis() {
 
   const runBtn = document.getElementById('runAnalysisBtn');
   runBtn.disabled = true;
-  runBtn.textContent = 'Calculating Real Road Distances & Costs...';
-  setStatus('Querying OSRM road network (concurrency-limited)...');
+  runBtn.textContent = 'Calculating Road, Air & Sea Corridors...';
+  setStatus('Evaluating Road, Air Freight & Ocean Sea Freight corridors...');
 
   try {
     syncFleetFromDom();
@@ -2626,7 +3187,7 @@ async function runAnalysis() {
     }
 
     const legResults = await mapWithConcurrency(legPairs, 3, async (pair) => {
-      const data = await fetchRoadLeg(pair.from, pair.to, signal);
+      const data = await fetchMultiModalLeg(pair.from, pair.to, signal);
       return [pair.key, data];
     });
     const legMap = new Map(legResults);
@@ -2638,24 +3199,22 @@ async function runAnalysis() {
       for (const wh of state.warehouses) {
         const inKey = `${sup.lat.toFixed(5)},${sup.lon.toFixed(5)}->${wh.lat.toFixed(5)},${wh.lon.toFixed(5)}`;
         const outKey = `${wh.lat.toFixed(5)},${wh.lon.toFixed(5)}->${state.hub.lat.toFixed(5)},${state.hub.lon.toFixed(5)}`;
-        const inboundLeg = legMap.get(inKey);
-        const outboundLeg = wh.isFactory
-          ? { distanceKm: 0, carDurationHrs: 0, isEstimated: false, geometry: [] }
-          : legMap.get(outKey);
+        const inboundMultiLeg = legMap.get(inKey);
+        const outboundMultiLeg = wh.isFactory ? null : legMap.get(outKey);
 
         rawCorridors.push(evaluateCorridor({
           product: prod,
           supplier: sup,
           warehouse: wh,
           hub: state.hub,
-          inboundLeg,
-          outboundLeg,
+          inboundMultiLeg,
+          outboundMultiLeg,
           fleet: state.fleet
         }));
       }
     }
 
-    lastResults = rankCorridors(rawCorridors, state.weights);
+    lastResults = rankCorridors(rawCorridors, state.weights, state.warehouses);
     selectedProductFilter = 'ALL';
 
     const badge = document.getElementById('evalBadge');
@@ -2664,7 +3223,7 @@ async function runAnalysis() {
 
     renderResults();
     drawWinningRoutes(lastResults);
-    setStatus(`Analysis complete: ${lastResults.length} valid corridors evaluated.`);
+    setStatus(`Analysis complete: ${lastResults.length} multi-modal corridors evaluated.`);
   } catch (err) {
     if (err.name !== 'AbortError') {
       setStatus(`Calculation error: ${err.message}`);
@@ -2675,12 +3234,20 @@ async function runAnalysis() {
   }
 }
 
+function modePillHtml(r) {
+  if (r.transportMode === 'air') return `<span class="pill pill-violet">Air Freight</span>`;
+  if (r.transportMode === 'sea') return `<span class="pill pill-sky">Sea Freight</span>`;
+  return `<span class="pill pill-blue">Road</span>`;
+}
+
 function renderResults() {
   const container = document.getElementById('resultsContainer');
   if (!lastResults.length) {
     container.innerHTML = '<div class="empty-state">No results yet. Click the green button to run the analysis.</div>';
     return;
   }
+
+  const portfolio = buildPortfolioSummary(lastResults, state.warehouses);
 
   const filtered = selectedProductFilter === 'ALL'
     ? lastResults
@@ -2690,16 +3257,43 @@ function renderResults() {
   const cheapest = [...filtered].sort((a, b) => a.totalAnnualCost - b.totalAnnualCost)[0];
   const fastest = [...filtered].sort((a, b) => a.totalTransitHrs - b.totalTransitHrs)[0];
 
-  if (balanced) {
+  if (selectedProductFilter === 'ALL' && portfolio.selectedCorridors.length > 1) {
+    document.getElementById('kpiBestPair').textContent = `${portfolio.selectedCorridors.length}-Item Network Portfolio`;
+    document.getElementById('kpiBestScore').textContent = portfolio.anyCapacityExceeded
+      ? 'Warning: Shared warehouse capacity exceeded'
+      : 'All shared warehouse capacities verified';
+    document.getElementById('kpiBestEta').textContent = fmtEta(portfolio.avgPortfolioTransitHrs);
+    document.getElementById('kpiBestCost').textContent = `${fmtMoney(portfolio.totalPortfolioAnnualCost)}/yr`;
+  } else if (balanced) {
     document.getElementById('kpiBestPair').textContent = `${balanced.supplier.name} → ${balanced.warehouse.name}`;
-    document.getElementById('kpiBestScore').textContent = `TOPSIS Score: ${(balanced.topsisScore * 100).toFixed(1)}% (${balanced.product.code})`;
-    document.getElementById('kpiBestEta').textContent = `${balanced.totalTransitHrs.toFixed(1)} hrs`;
-    document.getElementById('kpiBestCost').textContent = `${fmtINR(balanced.totalAnnualCost)}/yr`;
+    document.getElementById('kpiBestScore').textContent = `${balanced.transportModeLabel} • TOPSIS ${(balanced.topsisScore * 100).toFixed(1)}%`;
+    document.getElementById('kpiBestEta').textContent = fmtEta(balanced.totalTransitHrs);
+    document.getElementById('kpiBestCost').textContent = `${fmtMoney(balanced.totalAnnualCost)}/yr`;
   }
+
+  const portfolioHtml = `
+    <div class="portfolio-banner ${portfolio.anyCapacityExceeded ? 'over-cap' : ''}">
+      <div class="portfolio-head">
+        <h4>Network Portfolio Summary (${portfolio.selectedCorridors.length} Items &bull; Combined Annual Spend: ${fmtMoney(portfolio.totalPortfolioAnnualCost)}/yr)</h4>
+        <span class="pill ${portfolio.anyCapacityExceeded ? 'pill-red' : 'pill-green'}">
+          ${portfolio.anyCapacityExceeded ? 'Shared Floor Capacity Exceeded' : 'Shared Floor Capacity OK'}
+        </span>
+      </div>
+      <div class="cap-grid">
+        ${portfolio.warehouseLoad.map(w => `
+          <div class="cap-item ${w.exceeded ? 'exceeded' : ''}">
+            <strong>${esc(w.warehouse.name)}</strong><br>
+            <span>Used: <b>${Math.round(w.usedSqft).toLocaleString()}</b> / ${w.availableSqft.toLocaleString()} sq.ft. (${w.utilizationPct.toFixed(0)}%)</span><br>
+            <small style="color:var(--muted)">Assigned: ${w.assignedCodes.length ? esc(w.assignedCodes.join(', ')) : 'None'}</small>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
 
   const prodFilterHtml = state.products.length > 1 ? `
     <div class="filter-bar">
-      <label for="resultProdFilter">Filter Results by Item:</label>
+      <label for="resultProdFilter">Filter Detailed Routes by Item:</label>
       <select id="resultProdFilter">
         <option value="ALL" ${selectedProductFilter === 'ALL' ? 'selected' : ''}>All Items (${lastResults.length} routes)</option>
         ${state.products.map(p => `<option value="${esc(p.id)}" ${selectedProductFilter === p.id ? 'selected' : ''}>${esc(p.name)} (${esc(p.code)})</option>`).join('')}
@@ -2710,22 +3304,22 @@ function renderResults() {
   const trioHtml = `
     <div class="winner-trio">
       <div class="winner-card balanced">
-        <span class="pill pill-green">Best-Balanced (TOPSIS)</span>
+        <span class="pill pill-green">Best-Balanced (TOPSIS)</span> ${modePillHtml(balanced)}
         <h3>${esc(balanced.supplier.name)} &rarr; ${esc(balanced.warehouse.name)}</h3>
         <p>${esc(balanced.product.name)} &bull; ${balanced.inboundVehicle.shortName}</p>
-        <div class="big-metric">${fmtINR(balanced.totalAnnualCost)}/yr &bull; ${balanced.totalTransitHrs.toFixed(1)}h</div>
+        <div class="big-metric">${fmtMoney(balanced.totalAnnualCost)}/yr &bull; ${fmtEta(balanced.totalTransitHrs)}</div>
       </div>
       <div class="winner-card cheapest">
-        <span class="pill pill-blue">Lowest Annual Cost</span>
+        <span class="pill pill-blue">Lowest Annual Cost</span> ${modePillHtml(cheapest)}
         <h3>${esc(cheapest.supplier.name)} &rarr; ${esc(cheapest.warehouse.name)}</h3>
         <p>${esc(cheapest.product.name)} &bull; ${cheapest.inboundVehicle.shortName}</p>
-        <div class="big-metric">${fmtINR(cheapest.totalAnnualCost)}/yr &bull; ${cheapest.totalTransitHrs.toFixed(1)}h</div>
+        <div class="big-metric">${fmtMoney(cheapest.totalAnnualCost)}/yr &bull; ${fmtEta(cheapest.totalTransitHrs)}</div>
       </div>
       <div class="winner-card fastest">
-        <span class="pill pill-violet">Fastest Delivery ETA</span>
+        <span class="pill pill-violet">Fastest Delivery ETA</span> ${modePillHtml(fastest)}
         <h3>${esc(fastest.supplier.name)} &rarr; ${esc(fastest.warehouse.name)}</h3>
         <p>${esc(fastest.product.name)} &bull; ${fastest.inboundVehicle.shortName}</p>
-        <div class="big-metric">${fastest.totalTransitHrs.toFixed(1)}h &bull; ${fmtINR(fastest.totalAnnualCost)}/yr</div>
+        <div class="big-metric">${fmtEta(fastest.totalTransitHrs)} &bull; ${fmtMoney(fastest.totalAnnualCost)}/yr</div>
       </div>
     </div>
   `;
@@ -2739,7 +3333,7 @@ function renderResults() {
           <tr>
             <th>Rank</th>
             <th>Item &amp; Corridor</th>
-            <th>Vehicles</th>
+            <th>Mode &amp; Fleet</th>
             <th class="num">Dist.</th>
             <th class="num">ETA</th>
             <th class="num">Annual Cost</th>
@@ -2754,14 +3348,16 @@ function renderResults() {
               <td>
                 <strong>${esc(r.product.code)}:</strong> ${esc(r.supplier.name)} &rarr; ${esc(r.warehouse.name)}
                 ${r.isEstimated ? '<span class="pill pill-amber">Estimated</span>' : ''}
-                ${r.capacityExceeded ? `<span class="pill pill-red">Over Area (${Math.round(r.requiredSqft).toLocaleString()} sf)</span>` : ''}
-                <br><small style="color:var(--muted)">Item ${fmtINR(r.annualProcurementCost)} + Freight ${fmtINR(r.totalFreightAnnual)} + Hold ${fmtINR(r.annualHoldingCost)} + Rent ${fmtINR(r.annualRentCost)}</small>
+                ${r.roadUnavailableWarning ? '<span class="pill pill-red">No Direct Road</span>' : ''}
+                ${r.singleItemExceedsArea ? `<span class="pill pill-red">Item Over Area (${Math.round(r.requiredSqft).toLocaleString()} sf)</span>` : ''}
+                ${!r.singleItemExceedsArea && r.sharedCapacityExceeded ? `<span class="pill pill-red">Shared WH Over Area (${Math.round(r.sharedWarehouseSqft).toLocaleString()} sf)</span>` : ''}
+                <br><small style="color:var(--muted)">Item ${fmtMoney(r.annualProcurementCost)} + Freight ${fmtMoney(r.totalFreightAnnual)} + Hold ${fmtMoney(r.annualHoldingCost)} + Rent ${fmtMoney(r.annualRentCost)} + Risk ${fmtMoney(r.annualStockoutRiskCost)}</small>
               </td>
-              <td>${esc(r.inboundVehicle.shortName)}${r.outboundVehicle ? ` + ${esc(r.outboundVehicle.shortName)}` : ' (Direct)'}</td>
-              <td class="num">${r.totalDistKm.toFixed(1)} km</td>
-              <td class="num">${r.totalTransitHrs.toFixed(1)} h</td>
-              <td class="num"><strong>${fmtINR(r.totalAnnualCost)}</strong></td>
-              <td class="num">${fmtINR(r.horizonTotalCost)}</td>
+              <td>${modePillHtml(r)}<br><small>${esc(r.inboundVehicle.shortName)}${r.outboundVehicle ? ` + ${esc(r.outboundVehicle.shortName)}` : ''}</small></td>
+              <td class="num">${Math.round(r.totalDistKm).toLocaleString()} km</td>
+              <td class="num">${fmtEta(r.totalTransitHrs)}</td>
+              <td class="num"><strong>${fmtMoney(r.totalAnnualCost)}</strong></td>
+              <td class="num">${fmtMoney(r.horizonTotalCost)}</td>
               <td class="num"><strong>${(r.topsisScore * 100).toFixed(1)}%</strong></td>
             </tr>
           `).join('')}
@@ -2776,12 +3372,12 @@ function renderResults() {
   if (factoryComp && extComp) {
     const diff = factoryComp.totalAnnualCost - extComp.totalAnnualCost;
     if (diff > 0) {
-      insightBullets.push(`<li><strong>External Consolidation Wins on Cost:</strong> Using <strong>${esc(extComp.warehouse.name)}</strong> saves <strong>${fmtINR(diff)}/yr</strong> (${fmtINR(diff * state.fleet.planningYears)} over ${state.fleet.planningYears} years) compared to factory storage via bulk discounts and lower rent.</li>`);
+      insightBullets.push(`<li><strong>External Consolidation Wins on Cost:</strong> Using <strong>${esc(extComp.warehouse.name)}</strong> saves <strong>${fmtMoney(diff)}/yr</strong> (${fmtMoney(diff * state.fleet.planningYears)} over ${state.fleet.planningYears} years) compared to factory storage via bulk discounts and lower rent.</li>`);
     } else {
-      insightBullets.push(`<li><strong>Factory Direct Storage Wins on Cost:</strong> Keeping stock at <strong>${esc(factoryComp.warehouse.name)}</strong> saves <strong>${fmtINR(Math.abs(diff))}/yr</strong> by avoiding double handling and shuttle trips.</li>`);
+      insightBullets.push(`<li><strong>Factory Direct Storage Wins on Cost:</strong> Keeping stock at <strong>${esc(factoryComp.warehouse.name)}</strong> saves <strong>${fmtMoney(Math.abs(diff))}/yr</strong> by avoiding double handling and shuttle trips.</li>`);
     }
   }
-  insightBullets.push(`<li><strong>Recommended Fleet Assignment:</strong> Best-balanced route dispatches <strong>${esc(balanced.inboundVehicle.name)}</strong> (${balanced.inboundFreightInfo.tripsPerMonth} trips/mo) from ${esc(balanced.supplier.name)}.</li>`);
+  insightBullets.push(`<li><strong>Recommended Multi-Modal Dispatch:</strong> Uses <strong>${esc(balanced.transportModeLabel)}</strong> (${esc(balanced.inboundVehicle.name)}, ${balanced.inboundFreightInfo.tripsPerMonth} shipments/mo) inbound${balanced.outboundVehicle ? ` + <strong>${esc(balanced.outboundVehicle.name)}</strong> (${balanced.outboundFreightInfo.tripsPerMonth} trips/mo) on the outbound shuttle` : ''}.</li>`);
 
   const insightsHtml = `
     <div class="ai-panel">
@@ -2790,7 +3386,7 @@ function renderResults() {
     </div>
   `;
 
-  container.innerHTML = prodFilterHtml + trioHtml + paretoHtml + tableHtml + insightsHtml;
+  container.innerHTML = portfolioHtml + prodFilterHtml + trioHtml + paretoHtml + tableHtml + insightsHtml;
 
   const filterEl = document.getElementById('resultProdFilter');
   if (filterEl) {
@@ -2829,7 +3425,7 @@ function buildParetoSvg(routes, balanced, cheapest, fastest) {
     else if (r.id === fastest?.id) { fill = '#7c3aed'; radius = 6.5; }
     else if (r.isPareto) { fill = '#0f172a'; radius = 5.5; }
     return `<circle class="pareto-point" cx="${cx}" cy="${cy}" r="${radius}" fill="${fill}" stroke="#fff" stroke-width="1.5">
-      <title>${esc(r.product.code)}: ${esc(r.supplier.name)} → ${esc(r.warehouse.name)} | ${r.totalTransitHrs.toFixed(1)}h | ${fmtINR(r.totalAnnualCost)}/yr</title>
+      <title>${esc(r.product.code)} [${esc(r.transportModeLabel)}]: ${esc(r.supplier.name)} → ${esc(r.warehouse.name)} | ${fmtEta(r.totalTransitHrs)} | ${fmtMoney(r.totalAnnualCost)}/yr</title>
     </circle>`;
   }).join('');
 
@@ -2852,30 +3448,34 @@ function buildParetoSvg(routes, balanced, cheapest, fastest) {
           ${circles}
           <text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#475569">End-to-End Transit Time (Hours)</text>
           <text x="14" y="${H / 2}" text-anchor="middle" font-size="11" fill="#475569" transform="rotate(-90 14 ${H / 2})">Annual Cost</text>
-          <text x="${PAD_L}" y="${H - 18}" font-size="10" fill="#64748b">${minT.toFixed(1)}h</text>
-          <text x="${W - PAD_R}" y="${H - 18}" text-anchor="end" font-size="10" fill="#64748b">${maxT.toFixed(1)}h</text>
-          <text x="${PAD_L - 6}" y="${H - PAD_B}" text-anchor="end" font-size="10" fill="#64748b">${fmtINR(minC)}</text>
-          <text x="${PAD_L - 6}" y="${PAD_T + 8}" text-anchor="end" font-size="10" fill="#64748b">${fmtINR(maxC)}</text>
+          <text x="${PAD_L}" y="${H - 18}" font-size="10" fill="#64748b">${fmtEta(minT)}</text>
+          <text x="${W - PAD_R}" y="${H - 18}" text-anchor="end" font-size="10" fill="#64748b">${fmtEta(maxT)}</text>
+          <text x="${PAD_L - 6}" y="${H - PAD_B}" text-anchor="end" font-size="10" fill="#64748b">${fmtMoney(minC)}</text>
+          <text x="${PAD_L - 6}" y="${PAD_T + 8}" text-anchor="end" font-size="10" fill="#64748b">${fmtMoney(maxC)}</text>
         </svg>
       </div>
     </div>
   `;
 }
 
-async function loadSampleDemo() {
+async function loadDomesticDemo() {
   if (state.products.length || state.suppliers.length || state.warehouses.length) {
     const ok = await showDialog({
-      title: 'Replace Current Scenario?',
-      message: 'Loading the Chennai Auto-Components Demo will replace your current items, sellers, and storage sites. Continue?',
+      title: 'Load Domestic Demo?',
+      message: 'This will replace your current scenario with the Chennai Domestic Auto-Components network. Continue?',
       icon: '?',
       iconClass: 'warn',
-      confirmText: 'Yes, Load Demo',
+      confirmText: 'Yes, Load Domestic Demo',
       cancelText: 'Cancel'
     });
     if (!ok) return;
   }
 
+  draftSupCoord.hasDraft = false;
+  draftWhCoord.hasDraft = false;
+
   state = {
+    currency: state.currency || 'INR',
     hub: {
       name: 'Guindy Industrial Estate, Chennai',
       lat: 13.0067,
@@ -2887,6 +3487,8 @@ async function loadSampleDemo() {
         name: 'Precision Aluminum Castings',
         code: 'CAST-101',
         monthlyDemand: 9000,
+        demandCv: 0.25,
+        serviceLevelZ: 1.65,
         orderQty: 3000,
         holdingPct: 18,
         safetyDays: 8,
@@ -2898,6 +3500,8 @@ async function loadSampleDemo() {
         name: 'EV Wiring Harnesses',
         code: 'WIRE-204',
         monthlyDemand: 12000,
+        demandCv: 0.30,
+        serviceLevelZ: 1.65,
         orderQty: 4000,
         holdingPct: 22,
         safetyDays: 6,
@@ -2916,7 +3520,7 @@ async function loadSampleDemo() {
         unitPrice: 410,
         reliability: 9,
         trafficPct: 15,
-        allowedVehicles: 'ALL'
+        allowedVehicles: 'ROAD_ALL'
       },
       {
         id: 'sup_demo_2',
@@ -2928,7 +3532,7 @@ async function loadSampleDemo() {
         unitPrice: 392,
         reliability: 7,
         trafficPct: 20,
-        allowedVehicles: 'ALL'
+        allowedVehicles: 'ROAD_ALL'
       },
       {
         id: 'sup_demo_3',
@@ -2940,7 +3544,7 @@ async function loadSampleDemo() {
         unitPrice: 285,
         reliability: 9,
         trafficPct: 12,
-        allowedVehicles: 'ALL'
+        allowedVehicles: 'ROAD_ALL'
       }
     ],
     warehouses: [
@@ -2988,7 +3592,7 @@ async function loadSampleDemo() {
       }
     ],
     fleet: {
-      outboundVehicle: 'lcv',
+      outboundVehicle: 'ALL',
       outboundTrafficPct: 15,
       dockDwell: 70,
       hubDirectDwell: 40,
@@ -3008,6 +3612,201 @@ async function loadSampleDemo() {
   await runAnalysis();
 }
 
+async function loadGlobalDemo() {
+  if (state.products.length || state.suppliers.length || state.warehouses.length) {
+    const ok = await showDialog({
+      title: 'Load Global Air & Sea Demo?',
+      message: 'This will load a cross-continental sourcing network (Shenzhen, Busan, Frankfurt → Chennai) comparing Air Freight vs. Ocean Sea Freight. Continue?',
+      icon: '?',
+      iconClass: 'warn',
+      confirmText: 'Yes, Load Global Demo',
+      cancelText: 'Cancel'
+    });
+    if (!ok) return;
+  }
+
+  draftSupCoord.hasDraft = false;
+  draftWhCoord.hasDraft = false;
+
+  state = {
+    currency: state.currency || 'USD',
+    hub: {
+      name: 'Guindy Industrial Estate, Chennai, India',
+      lat: 13.0067,
+      lon: 80.2206
+    },
+    products: [
+      {
+        id: 'prod_glob_1',
+        name: 'Lithium-Ion Battery Cells',
+        code: 'CELL-801',
+        monthlyDemand: 18000,
+        demandCv: 0.25,
+        serviceLevelZ: 1.65,
+        orderQty: 9000,
+        holdingPct: 18,
+        safetyDays: 14,
+        stockoutPenalty: 4.5,
+        sqftPer1000: 380
+      },
+      {
+        id: 'prod_glob_2',
+        name: 'Precision MEMS Sensors',
+        code: 'MEMS-402',
+        monthlyDemand: 6000,
+        demandCv: 0.30,
+        serviceLevelZ: 2.05,
+        orderQty: 3000,
+        holdingPct: 24,
+        safetyDays: 7,
+        stockoutPenalty: 12.0,
+        sqftPer1000: 180
+      }
+    ],
+    suppliers: [
+      {
+        id: 'sup_glob_1',
+        productId: 'prod_glob_1',
+        name: 'Shenzhen PowerCell Co. (Sea/Air)',
+        address: 'Nanshan District, Shenzhen, China',
+        lat: 22.5431,
+        lon: 114.0579,
+        unitPrice: 340,
+        reliability: 8,
+        trafficPct: 10,
+        allowedVehicles: 'AUTO_ALL'
+      },
+      {
+        id: 'sup_glob_2',
+        productId: 'prod_glob_1',
+        name: 'Busan Marine Energy Ltd. (Sea)',
+        address: 'Port of Busan, South Korea',
+        lat: 35.1028,
+        lon: 129.0403,
+        unitPrice: 325,
+        reliability: 9,
+        trafficPct: 10,
+        allowedVehicles: 'SEA_ALL'
+      },
+      {
+        id: 'sup_glob_3',
+        productId: 'prod_glob_2',
+        name: 'Frankfurt MicroSystems GmbH (Air)',
+        address: 'Frankfurt Airport Cargo City, Germany',
+        lat: 50.0379,
+        lon: 8.5622,
+        unitPrice: 680,
+        reliability: 10,
+        trafficPct: 8,
+        allowedVehicles: 'AIR_ALL'
+      }
+    ],
+    warehouses: [
+      {
+        id: 'wh_glob_1',
+        name: 'Ennore Port FTWZ Bonded Hub',
+        isFactory: false,
+        address: 'Kamarajar Port FTWZ, Chennai',
+        lat: 13.2580,
+        lon: 80.3240,
+        areaSqft: 40000,
+        monthlyRentPerSqft: 25,
+        bulkDiscountPct: 8,
+        leadTimeReductionPct: 35,
+        infraScore: 9,
+        labourScore: 9
+      },
+      {
+        id: 'wh_glob_2',
+        name: 'Guindy Factory On-Site Store',
+        isFactory: true,
+        address: 'Guindy Industrial Estate, Chennai',
+        lat: 13.0067,
+        lon: 80.2206,
+        areaSqft: 16000,
+        monthlyRentPerSqft: 45,
+        bulkDiscountPct: 0,
+        leadTimeReductionPct: 0,
+        infraScore: 7,
+        labourScore: 7
+      }
+    ],
+    fleet: {
+      outboundVehicle: 'ALL',
+      outboundTrafficPct: 15,
+      dockDwell: 75,
+      hubDirectDwell: 45,
+      planningYears: 3,
+      truckSpeedFactor: 0.78
+    },
+    weights: { ...DEFAULT_WEIGHTS }
+  };
+
+  document.getElementById('hubAddressInput').value = state.hub.name;
+  document.getElementById('hubCoordLabel').textContent = `Pinned: ${state.hub.name}`;
+  applyFleetToDom();
+  persist();
+  renderAllTables();
+  renderWeights();
+  renderMarkers();
+  await runAnalysis();
+}
+
+function exportJsonScenario() {
+  syncFleetFromDom();
+  const payload = JSON.stringify({ exportedAt: new Date().toISOString(), ...state }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `WarehouseIQ_Scenario_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  setStatus('Exported scenario JSON backup.');
+}
+
+function importJsonScenario(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    try {
+      const parsed = JSON.parse(String(ev.target.result || ''));
+      if (!parsed || !parsed.hub || !Array.isArray(parsed.products)) {
+        throw new Error('Invalid WarehouseIQ JSON structure.');
+      }
+      state = {
+        currency: parsed.currency || 'INR',
+        hub: parsed.hub,
+        products: parsed.products || [],
+        suppliers: parsed.suppliers || [],
+        warehouses: parsed.warehouses || [],
+        fleet: { ...state.fleet, ...(parsed.fleet || {}) },
+        weights: { ...DEFAULT_WEIGHTS, ...(parsed.weights || {}) }
+      };
+      draftSupCoord.hasDraft = false;
+      draftWhCoord.hasDraft = false;
+      document.getElementById('hubAddressInput').value = state.hub.name;
+      document.getElementById('hubCoordLabel').textContent = `Pinned: ${state.hub.name}`;
+      applyFleetToDom();
+      persist();
+      invalidateResults('Imported JSON scenario — click Find Routes to calculate');
+      renderAllTables();
+      renderWeights();
+      renderMarkers();
+      if (map) map.setView([state.hub.lat, state.hub.lon], 5);
+      setStatus(`Loaded scenario from "${file.name}".`);
+    } catch (err) {
+      await showDialog({
+        title: 'Import Failed',
+        message: `Could not read scenario file: ${err.message}`,
+        icon: '!',
+        iconClass: 'warn'
+      });
+    }
+  };
+  reader.readAsText(file);
+}
+
 function exportCsv() {
   if (!lastResults.length) {
     showDialog({
@@ -3018,11 +3817,13 @@ function exportCsv() {
     return;
   }
 
+  const cur = CURRENCIES[state.currency] || CURRENCIES.INR;
   const headers = [
     'Rank', 'ItemCode', 'ItemName', 'Seller', 'StorageSite', 'IsFactory',
-    'InboundVehicle', 'OutboundVehicle', 'TotalDistKm', 'TransitHrs',
-    'AnnualItemCostINR', 'AnnualFreightINR', 'AnnualHoldingINR', 'AnnualRentINR',
-    'TotalAnnualCostINR', 'HorizonCostINR', 'TOPSISScorePct', 'ParetoOptimal', 'EstimatedRoute'
+    'InboundMode', 'InboundVehicle', 'OutboundVehicle', 'TotalDistKm', 'TransitHrs',
+    `AnnualItemCost_${cur.code}`, `AnnualFreight_${cur.code}`, `AnnualHolding_${cur.code}`, `AnnualRent_${cur.code}`,
+    `TotalAnnualCost_${cur.code}`, `HorizonCost_${cur.code}`, 'SharedWarehouseSqft', 'CapacityExceeded',
+    'TOPSISScorePct', 'ParetoOptimal', 'EstimatedRoute'
   ];
 
   const rows = lastResults.map((r, i) => [
@@ -3032,16 +3833,19 @@ function exportCsv() {
     `"${r.supplier.name.replace(/"/g, '""')}"`,
     `"${r.warehouse.name.replace(/"/g, '""')}"`,
     r.isFactory ? 'Yes' : 'No',
+    `"${r.transportModeLabel}"`,
     `"${r.inboundVehicle.name}"`,
     r.outboundVehicle ? `"${r.outboundVehicle.name}"` : 'None',
     r.totalDistKm.toFixed(2),
     r.totalTransitHrs.toFixed(2),
-    Math.round(r.annualProcurementCost),
-    Math.round(r.totalFreightAnnual),
-    Math.round(r.annualHoldingCost),
-    Math.round(r.annualRentCost),
-    Math.round(r.totalAnnualCost),
-    Math.round(r.horizonTotalCost),
+    Math.round(r.annualProcurementCost * cur.rate),
+    Math.round(r.totalFreightAnnual * cur.rate),
+    Math.round(r.annualHoldingCost * cur.rate),
+    Math.round(r.annualRentCost * cur.rate),
+    Math.round(r.totalAnnualCost * cur.rate),
+    Math.round(r.horizonTotalCost * cur.rate),
+    Math.round(r.sharedWarehouseSqft),
+    r.capacityExceeded ? 'Yes' : 'No',
     (r.topsisScore * 100).toFixed(2),
     r.isPareto ? 'Yes' : 'No',
     r.isEstimated ? 'Yes' : 'No'
@@ -3052,7 +3856,7 @@ function exportCsv() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `WarehouseIQ_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.download = `WarehouseIQ_Report_${cur.code}_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -3072,7 +3876,24 @@ function bindEvents() {
     guideSection.scrollIntoView({ behavior: 'smooth' });
   });
 
-  document.getElementById('loadSampleBtn').addEventListener('click', loadSampleDemo);
+  document.getElementById('currencySelect').addEventListener('change', () => {
+    persist();
+    document.getElementById('kpiCurrencyBadge').textContent = curSym();
+    renderAllTables();
+    renderMarkers();
+    if (lastResults.length) renderResults();
+  });
+
+  document.getElementById('loadSampleBtn').addEventListener('click', loadDomesticDemo);
+  document.getElementById('loadGlobalSampleBtn').addEventListener('click', loadGlobalDemo);
+  document.getElementById('exportJsonBtn').addEventListener('click', exportJsonScenario);
+  document.getElementById('importJsonBtn').addEventListener('click', () => {
+    document.getElementById('importJsonInput').click();
+  });
+  document.getElementById('importJsonInput').addEventListener('change', (e) => {
+    importJsonScenario(e.target.files?.[0]);
+    e.target.value = '';
+  });
   document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
 
   document.getElementById('modeSupBtn').addEventListener('click', () => setPinMode('supplier'));
@@ -3082,7 +3903,7 @@ function bindEvents() {
   document.getElementById('searchBtn').addEventListener('click', () => {
     const q = document.getElementById('searchInput').value;
     runGeocodeSearch(q, (m) => {
-      if (map) map.setView([m.lat, m.lon], 13);
+      if (map) map.setView([m.lat, m.lon], 10);
       if (pinMode === 'hub') {
         state.hub = { name: m.displayName, lat: m.lat, lon: m.lon };
         document.getElementById('hubAddressInput').value = m.displayName;
@@ -3091,13 +3912,15 @@ function bindEvents() {
         invalidateResults();
         renderMarkers();
       } else if (pinMode === 'warehouse') {
-        draftWhCoord = { lat: m.lat, lon: m.lon, label: m.displayName };
+        draftWhCoord = { lat: m.lat, lon: m.lon, label: m.displayName, hasDraft: true };
         document.getElementById('whAddress').value = m.displayName;
         document.getElementById('whResolvedHint').textContent = `Pinned: ${m.displayName}`;
+        renderMarkers();
       } else {
-        draftSupCoord = { lat: m.lat, lon: m.lon, label: m.displayName };
+        draftSupCoord = { lat: m.lat, lon: m.lon, label: m.displayName, hasDraft: true };
         document.getElementById('supAddress').value = m.displayName;
         document.getElementById('supResolvedHint').textContent = `Pinned: ${m.displayName}`;
+        renderMarkers();
       }
     });
   });
@@ -3115,7 +3938,7 @@ function bindEvents() {
     navigator.geolocation.getCurrentPosition(pos => {
       const lat = Number(pos.coords.latitude.toFixed(5));
       const lon = Number(pos.coords.longitude.toFixed(5));
-      if (map) map.setView([lat, lon], 13);
+      if (map) map.setView([lat, lon], 12);
       setStatus(`Centered map at GPS (${lat}, ${lon}).`);
     });
   });
@@ -3126,7 +3949,7 @@ function bindEvents() {
       state.hub = { name: m.displayName, lat: m.lat, lon: m.lon };
       document.getElementById('hubAddressInput').value = m.displayName;
       document.getElementById('hubCoordLabel').textContent = `Pinned: ${m.displayName}`;
-      if (map) map.setView([m.lat, m.lon], 12);
+      if (map) map.setView([m.lat, m.lon], 10);
       persist();
       invalidateResults();
       renderMarkers();
@@ -3136,7 +3959,7 @@ function bindEvents() {
     if (e.key === 'Enter') { e.preventDefault(); document.getElementById('locateHubBtn').click(); }
   });
   document.getElementById('centerHubBtn').addEventListener('click', () => {
-    if (map) map.setView([state.hub.lat, state.hub.lon], 12);
+    if (map) map.setView([state.hub.lat, state.hub.lon], 10);
   });
   document.getElementById('quickSameAsHubBtn').addEventListener('click', addFactoryStoragePreset);
   document.getElementById('sameAsHubBtn').addEventListener('click', addFactoryStoragePreset);
@@ -3150,10 +3973,11 @@ function bindEvents() {
 
   document.getElementById('locateSupBtn').addEventListener('click', () => {
     runGeocodeSearch(document.getElementById('supAddress').value, (m) => {
-      draftSupCoord = { lat: m.lat, lon: m.lon, label: m.displayName };
+      draftSupCoord = { lat: m.lat, lon: m.lon, label: m.displayName, hasDraft: true };
       document.getElementById('supAddress').value = m.displayName;
-      document.getElementById('supResolvedHint').textContent = `Pinned: ${m.displayName}`;
-      if (map) map.setView([m.lat, m.lon], 12);
+      document.getElementById('supResolvedHint').textContent = `Pinned: ${m.displayName} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})`;
+      if (map) map.setView([m.lat, m.lon], 6);
+      renderMarkers();
     });
   });
   document.getElementById('supAddress').addEventListener('keydown', (e) => {
@@ -3168,10 +3992,11 @@ function bindEvents() {
 
   document.getElementById('locateWhBtn').addEventListener('click', () => {
     runGeocodeSearch(document.getElementById('whAddress').value, (m) => {
-      draftWhCoord = { lat: m.lat, lon: m.lon, label: m.displayName };
+      draftWhCoord = { lat: m.lat, lon: m.lon, label: m.displayName, hasDraft: true };
       document.getElementById('whAddress').value = m.displayName;
-      document.getElementById('whResolvedHint').textContent = `Pinned: ${m.displayName}`;
-      if (map) map.setView([m.lat, m.lon], 12);
+      document.getElementById('whResolvedHint').textContent = `Pinned: ${m.displayName} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)})`;
+      if (map) map.setView([m.lat, m.lon], 10);
+      renderMarkers();
     });
   });
   document.getElementById('whAddress').addEventListener('keydown', (e) => {
@@ -3213,7 +4038,7 @@ function bindEvents() {
     persist();
     renderWeights();
     if (lastResults.length) {
-      lastResults = rankCorridors(lastResults, state.weights);
+      lastResults = rankCorridors(lastResults, state.weights, state.warehouses);
       renderResults();
       drawWinningRoutes(lastResults);
     }
@@ -3233,6 +4058,8 @@ function bindEvents() {
     state.products = [];
     state.suppliers = [];
     state.warehouses = [];
+    draftSupCoord.hasDraft = false;
+    draftWhCoord.hasDraft = false;
     cancelEditProduct();
     cancelEditSupplier();
     cancelEditWarehouse();
@@ -3255,6 +4082,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderMarkers();
   bindEvents();
 });
+// === WIQ_BUNDLE_END ===
 </script>
 
 </body>

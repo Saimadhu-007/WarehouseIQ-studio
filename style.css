@@ -13,6 +13,8 @@
   --amber-200:#fde68a;
   --violet-600:#7c3aed;
   --violet-50:#f5f3ff;
+  --sky-600:#0284c7;
+  --sky-50:#f0f9ff;
   --red-600:#dc2626;
   --red-50:#fef2f2;
   --bg:#f1f5f9;
@@ -136,6 +138,7 @@ body {
   position:sticky;
   top:0;
   z-index:1000;
+  flex-wrap:wrap;
 }
 
 .brand { display:flex; align-items:center; gap:12px; }
@@ -156,7 +159,23 @@ body {
 .brand h1 { margin:0; font-size:18px; font-weight:700; letter-spacing:-.3px; }
 .brand p { margin:1px 0 0; font-size:12px; color:#94a3b8; }
 
-.topbar-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.topbar-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+.topbar-select {
+  width:auto;
+  min-width:105px;
+  padding:5px 9px;
+  font-size:12px;
+  border-radius:7px;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.22);
+}
+
+.topbar-select option {
+  color:#0f172a;
+  background:#ffffff;
+}
 
 .status-chip {
   display:inline-flex;
@@ -381,7 +400,7 @@ body {
   color:var(--ink-secondary);
 }
 
-.legend { display:flex; gap:14px; align-items:center; font-size:11.5px; flex-wrap:wrap; }
+.legend { display:flex; gap:12px; align-items:center; font-size:11.5px; flex-wrap:wrap; }
 .legend span { display:inline-flex; align-items:center; gap:5px; }
 .swatch { width:11px; height:11px; border-radius:50%; display:inline-block; }
 
@@ -419,6 +438,8 @@ input, select {
 .btn-ghost:hover:not(:disabled) { background:rgba(255,255,255,.2); }
 .btn-amber { background:var(--amber-50); color:#92400e; border:1px solid var(--amber-200); }
 .btn-amber:hover:not(:disabled) { background:#fef3c7; }
+.btn-sky { background:var(--sky-50); color:#0369a1; border:1px solid #bae6fd; }
+.btn-sky:hover:not(:disabled) { background:#e0f2fe; }
 .btn-violet { background:var(--violet-50); color:var(--violet-600); border:1px solid #ddd6fe; }
 .btn-violet:hover:not(:disabled) { background:#ede9fe; }
 .btn-success { background:var(--emerald-600); color:#fff; }
@@ -539,10 +560,59 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 }
 
 .pill-blue { background:var(--blue-50); color:var(--blue-700); }
+.pill-sky { background:var(--sky-50); color:#0369a1; border:1px solid #bae6fd; }
 .pill-green { background:var(--emerald-50); color:var(--emerald-600); border:1px solid var(--emerald-200); }
 .pill-amber { background:var(--amber-50); color:var(--amber-600); border:1px solid var(--amber-200); }
 .pill-violet { background:var(--violet-50); color:var(--violet-600); border:1px solid #ddd6fe; }
 .pill-red { background:var(--red-50); color:var(--red-600); border:1px solid #fecaca; }
+
+.portfolio-banner {
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  padding:13px 15px;
+  margin-bottom:16px;
+}
+
+.portfolio-banner.over-cap {
+  background:#fef2f2;
+  border-color:#fecaca;
+}
+
+.portfolio-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:8px;
+}
+
+.portfolio-head h4 {
+  margin:0;
+  font-size:13.5px;
+  color:var(--navy-900);
+}
+
+.cap-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:8px;
+  margin-top:8px;
+}
+
+.cap-item {
+  background:#ffffff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:12px;
+}
+
+.cap-item.exceeded {
+  border-color:#fca5a5;
+  background:#fff1f2;
+}
 
 .winner-trio {
   display:grid;
@@ -608,23 +678,6 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .pareto-svg-wrap svg { width:100%; height:auto; display:block; overflow:visible; }
 .pareto-point { cursor:pointer; }
 
-.pareto-tooltip {
-  position:absolute;
-  pointer-events:none;
-  background:var(--navy-950);
-  color:#fff;
-  padding:8px 11px;
-  border-radius:8px;
-  font-size:11.5px;
-  line-height:1.4;
-  box-shadow:0 8px 20px rgba(15,23,42,.25);
-  z-index:20;
-  opacity:0;
-  transform:translate(-50%, -112%);
-  transition:opacity .12s ease;
-  white-space:nowrap;
-}
-
 .ai-panel {
   background:#f8fafc;
   border:1px solid var(--border);
@@ -674,6 +727,15 @@ td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
 .privacy-notice {
   max-width:860px;
   color:var(--ink-secondary);
+}
+
+@keyframes wiqPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
+.wiq-draft-pin {
+  animation: wiqPulse 1.4s ease-in-out infinite;
 }
 
 @media (max-width: 1140px) {
